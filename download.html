@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جارٍ تجهيز التحميل…</title>
+<title>جارٍ التحميل…</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,14 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0f2b28;
-    --bg-2: #123833;
-    --panel: #16403a;
-    --gold: #c9a24b;
-    --gold-soft: #e4c979;
-    --cream: #f6f1e4;
-    --muted: #a9c2bc;
-    --line: rgba(246,241,228,0.12);
+    --bg: #0f2b28; --bg-2: #123833; --panel: #16403a;
+    --gold: #c9a24b; --gold-soft: #e4c979; --cream: #f6f1e4;
+    --muted: #a9c2bc; --line: rgba(246,241,228,0.12);
   }
   *{box-sizing:border-box;}
   body{
@@ -33,12 +28,12 @@
     padding: 24px;
   }
   .card{
-    max-width: 480px;
+    max-width: 440px;
     width:100%;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 28px;
+    padding: 32px 28px;
     text-align:center;
     box-shadow: 0 20px 50px rgba(0,0,0,0.35);
   }
@@ -56,49 +51,30 @@
   .reciter{
     color: var(--muted);
     font-size: 14px;
-    margin: 0 0 22px;
+    margin: 0 0 24px;
   }
-
-  /* Ad placeholder: replace this box's inner HTML with your ad network's embed code */
-  .ad-slot{
-    background: var(--bg);
-    border: 1px dashed var(--line);
-    border-radius: 12px;
-    min-height: 250px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 22px;
+  .spinner{
+    width:40px; height:40px; margin:0 auto 20px;
+    border: 4px solid var(--line);
+    border-top-color: var(--gold-soft);
+    border-radius:50%;
+    animation: spin 0.9s linear infinite;
   }
-
-  .continue-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:100%;
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .manual-link{
+    display:inline-block;
+    margin-top: 18px;
     background: linear-gradient(180deg, var(--gold-soft), var(--gold));
     color: #1a1207;
     text-decoration:none;
     font-weight:700;
-    font-size: 16px;
-    padding: 14px;
+    font-size: 15px;
+    padding: 12px 24px;
     border-radius: 12px;
-    border:none;
-    cursor:pointer;
-    opacity:0.5;
-    pointer-events:none;
-    transition: opacity 0.2s;
   }
-  .continue-btn.ready{
-    opacity:1;
-    pointer-events:auto;
-  }
-
   .back-link{
     display:block;
-    margin-top: 16px;
+    margin-top: 18px;
     color: var(--muted);
     font-size: 13px;
     text-decoration:none;
@@ -107,26 +83,19 @@
 </head>
 <body>
   <div class="card">
-    <p class="kicker">جارٍ التجهيز</p>
+    <p class="kicker">جارٍ التحميل</p>
     <h1 id="surahTitle">السورة</h1>
     <p class="reciter" id="reciterName"></p>
-
-    <!-- AD PLACEHOLDER: paste your ad network's script/embed code inside this div -->
-    <div class="ad-slot" id="adSlot"><iframe title="ad" srcdoc="<!DOCTYPE html><html><head><style>body{margin:0;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'eaad511b4a3663f4509275ff620fe612','format':'iframe','height':250,'width':300,'params':{}};</script><script src=&quot;https://www.highrevenueformat.com/eaad511b4a3663f4509275ff620fe612/invoke.js&quot;></script></body></html>" width="300" height="250" style="border:0;max-width:100%;" scrolling="no"></iframe></div>
-
-    <button class="continue-btn" id="continueBtn">متابعة (5)</button>
-
-    <div style="margin: 18px 0 4px; display:flex; justify-content:center; overflow-x:auto;"><iframe title="ad" srcdoc="<!DOCTYPE html><html><head><style>body{margin:0;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'bc92b501142b4a8f12bcdb39cdbbd0f5','format':'iframe','height':50,'width':320,'params':{}};</script><script src=&quot;https://www.highrevenueformat.com/bc92b501142b4a8f12bcdb39cdbbd0f5/invoke.js&quot;></script></body></html>" width="320" height="50" style="border:0;max-width:100%;" scrolling="no"></iframe></div>
-
-
-    <div style="margin: 14px 0 4px; display:flex; justify-content:center; overflow-x:auto;"><iframe title="ad" srcdoc="<!DOCTYPE html><html><head><style>body{margin:0;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'706f2a3d09d9c8774d90cc67a40c87b7','format':'iframe','height':300,'width':160,'params':{}};</script><script src=&quot;https://www.highrevenueformat.com/706f2a3d09d9c8774d90cc67a40c87b7/invoke.js&quot;></script></body></html>" width="160" height="300" style="border:0;max-width:100%;" scrolling="no"></iframe></div>
+    <div class="spinner" id="spinner"></div>
+    <p class="muted" style="color:var(--muted); font-size:14px;" id="statusText">هيبدأ التحميل تلقائيًا الآن…</p>
+    <a class="manual-link" id="manualLink" href="#" style="display:none;">دوس هنا لو التحميل لم يبدأ</a>
     <a class="back-link" href="index.html">رجوع للبحث</a>
   </div>
 
 <script>
 const params = new URLSearchParams(window.location.search);
 const goParam = params.get('go');
-const isPdf = !!goParam && /^tafsir\.html\?/.test(goParam);   // same-site tafsir page only
+const isPdf = !!goParam && /^tafsir\.html\?/.test(goParam);
 const fileUrl = isPdf ? goParam : params.get('url');
 const name = params.get('name') || 'الملف';
 const reciter = params.get('reciter') || '';
@@ -135,29 +104,22 @@ document.getElementById('surahTitle').textContent = name;
 document.getElementById('reciterName').textContent = reciter;
 document.title = name + " — تحميل";
 
-const btn = document.getElementById('continueBtn');
+const manualLink = document.getElementById('manualLink');
+const statusText = document.getElementById('statusText');
+const spinner = document.getElementById('spinner');
 
 if(!fileUrl){
-  btn.textContent = "الرابط غير متاح";
+  spinner.style.display = 'none';
+  statusText.textContent = 'الرابط غير متاح.';
 }else{
-  const total = isPdf ? 10 : 5;
-  let seconds = total;
-  btn.textContent = `متابعة (${seconds})`;
-  const timer = setInterval(() => {
-    seconds -= 1;
-    if(seconds <= 0){
-      clearInterval(timer);
-      btn.textContent = "متابعة والتحميل الآن";
-      btn.classList.add('ready');
-    }else{
-      btn.textContent = `متابعة (${seconds})`;
-    }
-  }, 1000);
-
-  btn.addEventListener('click', () => {
-    if(!btn.classList.contains('ready')) return;
+  manualLink.href = fileUrl;
+  setTimeout(() => {
     window.location.href = fileUrl;
-  });
+    setTimeout(() => {
+      statusText.textContent = 'لو التحميل لم يبدأ تلقائيًا، دوس على الزرار تحت.';
+      manualLink.style.display = 'inline-block';
+    }, 1500);
+  }, 400);
 }
 </script>
 </body>
