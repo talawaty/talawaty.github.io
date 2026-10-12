@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>إدارة الأذان</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +35,7 @@
   <p class="note">هذه الصفحة سرية وغير مرتبطة بأي مكان ظاهر في الموقع. أي شخص معه الرابط ومعه مفتاحك يقدر يستخدمها، فاحتفظ بالرابط لنفسك.</p>
 
   <div class="panel">
-    <label>مفتاح GitHub (Token) — يُحفظ في متصفحك فقط</label>
+    <label>مفتاح GitHub (Token) — يُحفظ في هذا التبويب فقط ويُمسح لما تقفله</label>
     <input type="password" id="token" placeholder="ghp_xxxxxxxxxxxx">
     <p class="note" style="margin:0;">
       لو معملتش واحد قبل كده: روح على
@@ -41,7 +43,7 @@
       → اختر "Fine-grained token" → في "Repository access" اختر
       "Only select repositories" وحدد talawaty.github.io فقط →
       في "Permissions" فعّل "Contents: Read and write" → أنشئ التوكن،
-      وانسخه والصقه هنا (هيتحفظ في المتصفح بس ومش هيروح لحد غيري ولا غيرك).
+      وانسخه والصقه هنا (بيتحفظ في التبويب ده بس، ولما تقفله هتلصقه من جديد).
     </p>
   </div>
 
@@ -66,8 +68,9 @@
 const OWNER='talawaty', REPO='talawaty.github.io', BRANCH='main';
 const API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
 const tokenEl=document.getElementById('token');
-try{ tokenEl.value = localStorage.getItem('gh_token') || ''; }catch(e){}
-tokenEl.addEventListener('input', ()=>{ try{ localStorage.setItem('gh_token', tokenEl.value); }catch(e){} });
+try{ localStorage.removeItem('gh_token'); }catch(e){}
+try{ tokenEl.value = sessionStorage.getItem('gh_token') || ''; }catch(e){}
+tokenEl.addEventListener('input', ()=>{ try{ sessionStorage.setItem('gh_token', tokenEl.value); }catch(e){} });
 
 function headers(){
   return { 'Authorization':'Bearer '+tokenEl.value.trim(), 'Accept':'application/vnd.github+json' };
@@ -159,7 +162,7 @@ document.getElementById('submitBtn').addEventListener('click', async ()=>{
     data.push({slug, name, bio, file: path});
     await putFile('adhan-data.json', btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)))), 'إضافة مؤذن للقائمة: '+name, sha);
 
-    setStatus('تم بنجاح! هيظهر على الموقع خلال دقيقة أو اتنين.\nرابط الصفحة: adhan.html?slug='+slug, 'ok');
+    setStatus('تم بنجاح! هيظهر على الموقع خلال حوالي 10 دقايق.\nرابط الصفحة: adhan.html?slug='+slug, 'ok');
     document.getElementById('name').value='';
     document.getElementById('bio').value='';
     fileInput.value='';
