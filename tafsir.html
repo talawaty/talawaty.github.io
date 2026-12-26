@@ -3,147 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>التفسير — تلاوتي</title>
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
-<link rel="apple-touch-icon" href="logo.png">
+<meta name="description" content="التفسير الميسّر آية بآية مع نص الآيات، وإمكانية الطباعة والحفظ بصيغة PDF — تلاوتي.">
 <meta property="og:site_name" content="تلاوتي">
-<meta property="og:image" content="https://talawaty.github.io/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="التفسير — تلاوتي">
+<meta property="og:description" content="التفسير الميسّر آية بآية مع نص الآيات، وإمكانية الطباعة والحفظ بصيغة PDF — تلاوتي.">
+<meta property="og:image" content="https://talawaty.github.io/favicon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=3b1fc6a3">
 <style>
-  :root{
-    --bg:#0f2b28; --bg-2:#123833; --panel:#16403a; --gold:#c9a24b; --gold-soft:#e4c979;
-    --cream:#f6f1e4; --muted:#a9c2bc; --line:rgba(246,241,228,0.12);
-  }
-  :root[data-theme="light"]{
-    --bg:#f6f1e4; --bg-2:#fbf8ef; --panel:#ffffff; --gold:#a8822c; --gold-soft:#c9a24b;
-    --cream:#1c2b28; --muted:#5d716c; --line:rgba(28,43,40,0.14);
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{background:radial-gradient(1200px 600px at 50% -10%,var(--bg-2),var(--bg) 60%);color:var(--cream);font-family:'Tajawal',sans-serif;min-height:100vh;}
-  .wrap{max-width:680px;margin:0 auto;padding:36px 20px 80px;}
-  .topnav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:26px;}
-  .topnav a,.theme-btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;font-family:'Tajawal',sans-serif;cursor:pointer;transition:transform .12s ease;}
-  .topnav a:active,.theme-btn:active{transform:scale(.94);}
-  .kicker{font-family:'Reem Kufi',sans-serif;color:var(--gold-soft);text-align:center;margin:0 0 8px;}
-  h1{font-family:'Reem Kufi',sans-serif;font-size:clamp(26px,5vw,36px);text-align:center;margin:0 0 6px;}
-  .meta{text-align:center;color:var(--muted);margin:0 0 24px;font-size:14px;}
-  .src{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px;}
-  .status{text-align:center;color:var(--muted);padding:30px 0;}
-  .ayah{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin-bottom:12px;}
-  .ayah-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-  .num{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1207;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
-  .ayah-text{font-family:'Amiri',serif;font-size:22px;line-height:2;color:var(--cream);}
-  .tafsir{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;color:var(--muted);line-height:1.95;font-size:15px;}
-  .tafsir b{display:block;color:var(--gold-soft);font-size:13px;margin-bottom:4px;}
-  .back{display:block;text-align:center;margin-top:20px;color:var(--gold-soft);text-decoration:none;font-size:14px;}
-  .pdf-bar{display:none;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:18px;text-align:center;}
-  .pdf-bar.show{display:block;}
-  .pdf-bar p{margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.8;}
-  .pdf-bar button{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1207;border:none;font-family:'Tajawal',sans-serif;font-weight:700;font-size:15px;padding:11px 22px;border-radius:12px;cursor:pointer;}
-  @media print{
-    :root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#fff;--bg-2:#fff;--panel:#fff;--gold:#7a5b12;--gold-soft:#7a5b12;--cream:#000;--muted:#333;--line:#bbb;}
-    body{background:#fff !important;color:#000 !important;}
-    .topnav,.back,.pdf-bar,.status{display:none !important;}
-    .wrap{max-width:none;padding:0;}
-    .ayah{break-inside:avoid;box-shadow:none;}
-    .num{background:#eee !important;color:#000 !important;border:1px solid #999;}
-  }
+.src{text-align:center;color:var(--muted);font-size:12px;margin:0 0 18px;}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin-bottom:18px;}
+.fs-ctl,.jump-form{display:flex;align-items:center;gap:8px;}
+.fs-ctl .lbl{font-size:13px;color:var(--muted);}
+.fs-ctl .btn{min-width:42px;padding-inline:10px;}
+.jump-form input{width:110px;min-height:40px;padding:6px 10px;}
+.ayah{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:12px;transition:border-color .3s ease;}
+.ayah.flash{border-color:var(--gold-text);box-shadow:0 0 0 2px var(--gold-text);}
+.ayah-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.num{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--on-gold);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.ayah-text{font-family:'Amiri','Tajawal',serif;font-size:calc(22px * var(--fs,1));line-height:2.05;color:var(--cream);}
+.tafsir{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;color:var(--muted);line-height:1.95;font-size:calc(15px * var(--fs,1));}
+.basmala{font-family:'Amiri','Tajawal',serif;font-size:calc(26px * var(--fs,1));text-align:center;color:var(--gold-text);margin:2px 0 16px;line-height:2;}
+.tafsir b{display:block;color:var(--gold-text);font-size:13px;margin-bottom:4px;}
+.pdf-bar{display:none;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:18px;text-align:center;}
+.pdf-bar.show{display:block;}
+.pdf-bar p{margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.8;}
+@media print{
+  .toolbar,.pdf-bar,.status,.back-link,.copy-ayah{display:none !important;}
+  #list{--fs:1 !important;}
+  .ayah{break-inside:avoid;box-shadow:none !important;}
+  .num{background:#eee !important;color:#000 !important;border:1px solid #999;}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="topnav">
-      <a href="index.html">الرئيسية</a>
-      <a href="about.html">من نحن</a>
-      <a href="muezzins.html">المؤذنين</a>
-    <a href="duas.html">أدعية</a>
-      <a href="contact.html">تواصل معنا</a>
-      <button class="theme-btn" id="themeBtn">🌙</button>
-    </nav>
-
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="wrap" style="--w:680px">
+<header class="site-header">
+  <nav class="topnav" aria-label="التنقل الرئيسي">
+    <a href="index.html" aria-current="true">الرئيسية</a><a href="reciter.html">القراء</a><a href="muezzins.html">المؤذنون</a><a href="duas.html">الأدعية</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
+  </nav>
+</header>
+<main id="main">
+<div class="hero">
   <p class="kicker">التفسير الميسّر</p>
   <h1 id="title">سورة</h1>
-  <p class="meta" id="meta"></p>
-  <p class="src">التفسير من «التفسير الميسّر»، عبر واجهة alquran.cloud</p>
-
-  <div class="pdf-bar" id="pdfBar">
-    <p>جارٍ تجهيز الملف… لو ما فتحتش نافذة الطباعة تلقائيًا اضغط الزرار، وبعدها اختر «حفظ كملف PDF» (Save as PDF).</p>
-    <button id="pdfPrint">حفظ التفسير كملف PDF</button>
-  </div>
-
-  <div id="status" class="status">جارِ تحميل التفسير…</div>
-  <div id="list"></div>
-
-  <a class="back" id="backLink" href="index.html">← رجوع لصفحة السورة</a>
+  <p class="sub" id="meta"></p>
 </div>
-
+<p class="src">التفسير من «التفسير الميسّر»، عبر واجهة alquran.cloud</p>
+<div class="pdf-bar" id="pdfBar">
+  <p>جارٍ تجهيز الملف… لو ما فتحتش نافذة الطباعة تلقائيًا اضغط الزرار، وبعدها اختر «حفظ كملف PDF» (Save as PDF).</p>
+  <button type="button" class="btn btn-gold" id="pdfPrint">حفظ التفسير كملف PDF</button>
+</div>
+<div class="toolbar" id="toolbar" hidden>
+  <div class="fs-ctl" role="group" aria-label="حجم الخط">
+    <span class="lbl">حجم الخط</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="fontDown" aria-label="تصغير الخط">أ−</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="fontUp" aria-label="تكبير الخط">أ+</button>
+  </div>
+  <form class="jump-form" id="jumpForm">
+    <label for="jump" class="sr-only">الانتقال إلى آية</label>
+    <input type="number" id="jump" min="1" inputmode="numeric" placeholder="رقم الآية">
+    <button type="submit" class="btn btn-line btn-sm">اذهب</button>
+  </form>
+</div>
+<div id="status" class="status" role="status" aria-live="polite">جارِ تحميل التفسير…</div>
+<div id="list"></div>
+<a class="back-link" id="backLink" href="index.html">← رجوع لصفحة السورة</a>
+</main>
+<footer class="site-footer">
+  <a href="privacy.html">سياسة الخصوصية</a><span class="sep">·</span><a href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener">📢 قناة واتساب</a>
+</footer>
+</div>
+<script src="common.js?v=b1bba67a"></script>
 <script>
-const SURAHS=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
-
-const n=Math.min(114,Math.max(1,parseInt(new URLSearchParams(location.search).get('number'),10)||1));
-const name=SURAHS[n-1];
-document.title='تفسير سورة '+name+' — تلاوتي';
-document.getElementById('title').textContent='تفسير سورة '+name;
-document.getElementById('backLink').href='surah.html?number='+n;
-
 (function(){
-  let m=document.querySelector('meta[name="description"]');
-  if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m);}
-  m.content='تفسير سورة '+name+' الميسّر آية بآية، مع نص الآيات — تلاوتي.';
-  let c=document.querySelector('link[rel="canonical"]');
-  if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c);}
-  try { c.href=new URL('tafsir.html?number='+n, location.href).href; } catch(e) { c.href='tafsir.html?number='+n; }
-})();
+'use strict';
+var T = Talawaty, $ = T.$;
+var p = new URLSearchParams(location.search);
+var n = Math.min(114, Math.max(1, parseInt(p.get('number'), 10) || 1));
+var name = T.SURAHS[n - 1], total = T.AYAHS[n - 1];
+var wantPdf = p.get('pdf') === '1';
+var statusEl = $('status'), listEl = $('list'), toolbar = $('toolbar'), jump = $('jump');
+var FONT_STEPS = [0.85, 1, 1.15, 1.3, 1.5];
+var fontIdx = 1;
 
-const wantPdf=new URLSearchParams(location.search).get('pdf')==='1';
+document.title = 'تفسير سورة ' + name + ' — تلاوتي';
+$('title').textContent = 'تفسير سورة ' + name;
+$('backLink').href = 'surah.html?number=' + n;
+jump.max = String(total);
+(function(){
+  var m = document.querySelector('meta[name="description"]');
+  if(!m){ m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
+  m.content = 'تفسير سورة ' + name + ' الميسّر آية بآية، مع نص الآيات — تلاوتي.';
+  var c = document.querySelector('link[rel="canonical"]');
+  if(!c){ c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+  try{ c.href = new URL('tafsir.html?number=' + n, location.href).href; }catch(e){ c.href = 'tafsir.html?number=' + n; }
+})();
 if(wantPdf){
-  document.getElementById('pdfBar').classList.add('show');
-  document.getElementById('pdfPrint').addEventListener('click',()=>window.print());
+  $('pdfBar').classList.add('show');
+  $('pdfPrint').addEventListener('click', function(){ window.print(); });
 }
 
-const statusEl=document.getElementById('status'), listEl=document.getElementById('list');
+/* ---------- حجم الخط (محفوظ محليًا) ---------- */
+function applyFont(){
+  listEl.style.setProperty('--fs', String(FONT_STEPS[fontIdx]));
+  $('fontDown').disabled = fontIdx === 0; $('fontUp').disabled = fontIdx === FONT_STEPS.length - 1;
+}
+var savedFont = parseInt(T.store.get(T.KEYS.tafsirFont, 1), 10);
+if(savedFont >= 0 && savedFont < FONT_STEPS.length) fontIdx = savedFont;
+applyFont();
+$('fontDown').addEventListener('click', function(){ if(fontIdx > 0){ fontIdx--; T.store.set(T.KEYS.tafsirFont, fontIdx); applyFont(); } });
+$('fontUp').addEventListener('click', function(){ if(fontIdx < FONT_STEPS.length - 1){ fontIdx++; T.store.set(T.KEYS.tafsirFont, fontIdx); applyFont(); } });
 
-async function load(){
-  try{
-    const [txt, taf] = await Promise.all([
-      fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani').then(r=>r.json()),
-      fetch('https://api.alquran.cloud/v1/surah/'+n+'/ar.muyassar').then(r=>r.json())
-    ]);
-    const a=txt.data.ayahs, t=taf.data.ayahs;
-    document.getElementById('meta').textContent='عدد الآيات: '+a.length;
-    statusEl.style.display='none';
-    a.forEach((ay,i)=>{
-      const d=document.createElement('div');
-      d.className='ayah';
-      d.innerHTML='<div class="ayah-head"><div class="num">'+ay.numberInSurah+'</div></div>'+
-        '<div class="ayah-text"></div><div class="tafsir"><b>التفسير</b><span></span></div>';
-      d.querySelector('.ayah-text').textContent=ay.text;
-      d.querySelector('.tafsir span').textContent=(t[i]&&t[i].text)||'';
-      listEl.appendChild(d);
-    });
-    if(wantPdf){
-      const go=()=>setTimeout(()=>window.print(),500);
-      if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}else{go();}
-    }
-  }catch(e){
-    statusEl.textContent='تعذّر تحميل التفسير الآن. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.';
+/* ---------- الانتقال إلى آية ---------- */
+function goToAyah(num){
+  var el = $('ayah-' + num);
+  if(!el) return false;
+  el.scrollIntoView({ block: 'start' });
+  el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+  try{ history.replaceState(null, '', '#ayah-' + num); }catch(e){}
+  return true;
+}
+$('jumpForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = parseInt(jump.value, 10);
+  if(!(v >= 1 && v <= total)){ T.toast('اكتب رقم آية بين 1 و ' + total); return; }
+  goToAyah(v);
+});
+
+/* ---------- البسملة ----------
+   بعض إصدارات alquran.cloud تضع البسملة داخل نص الآية الأولى (لغير الفاتحة والتوبة). نفصلها كسطر مستقل
+   كما في المصحف، فقط عند تطابق أول 4 كلمات مع البسملة بعد تطبيع الحركات. لا يُمسّ نص أي آية أخرى،
+   وإن لم تكن البسملة موجودة في النص لا يتغير شيء. */
+var BASMALA_PLAIN = 'بسم الله الرحمن الرحيم';
+var BASMALA_FALLBACK = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
+function plain(s){ return T.norm(s).replace(/[\u0610-\u061A\u06D6-\u06ED]/g, ''); }
+function splitBasmala(text, ayahNo){
+  if(n === 1 || n === 9 || ayahNo !== 1) return { text: text, basmala: '' };
+  var words = String(text).trim().split(/\s+/);
+  if(words.length > 4 && plain(words.slice(0, 4).join(' ')) === BASMALA_PLAIN) return { text: words.slice(4).join(' '), basmala: words.slice(0, 4).join(' ') };
+  return { text: text, basmala: '' };
+}
+
+/* ---------- التحقق من البيانات ---------- */
+function getJSON(url){ return T.fetchRetry(url, null, 2, 20000).then(function(r){ return r.json(); }); }
+function ayahsOf(j){
+  if(!j || j.code !== 200 || !j.data || !Array.isArray(j.data.ayahs) || !j.data.ayahs.length) throw new Error('bad-data');
+  return j.data.ayahs;
+}
+function validate(a, t){
+  if(a.length !== t.length) throw new Error('count-mismatch');
+  if(a.length !== total) throw new Error('count-unexpected');
+  for(var i = 0; i < a.length; i++){
+    if(!a[i] || !t[i] || typeof a[i].text !== 'string' || typeof t[i].text !== 'string' || !a[i].text.trim() || !t[i].text.trim()) throw new Error('empty-ayah');
+    if(a[i].numberInSurah !== i + 1 || t[i].numberInSurah !== i + 1) throw new Error('number-mismatch');
   }
 }
-load();
+function showError(e){
+  var msg = (e && /mismatch|unexpected|empty-ayah|bad-data/.test(e.message || ''))
+    ? 'وصلت بيانات التفسير غير مكتملة أو غير متطابقة مع نص الآيات، فلم نعرضها حتى لا يظهر تفسير آية لا تخصها. حاول مرة أخرى بعد قليل.'
+    : (navigator.onLine ? 'تعذّر الاتصال بخدمة التفسير الآن. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.' : 'لا يوجد اتصال بالإنترنت حاليًا. سيعمل التفسير عند عودة الاتصال.');
+  T.setStatus(statusEl, msg, 'error', load, 'تعذّر تحميل التفسير');
+}
 
-const root=document.documentElement, btn=document.getElementById('themeBtn');
-try{const t=localStorage.getItem('theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
-function syncBtn(){btn.textContent=root.getAttribute('data-theme')==='light'?'🌙':'☀️';}
-syncBtn();
-btn.addEventListener('click',()=>{
-  const nt=root.getAttribute('data-theme')==='light'?'dark':'light';
-  root.setAttribute('data-theme',nt);
-  try{localStorage.setItem('theme',nt);}catch(e){}
-  syncBtn();
-});
+function load(){
+  listEl.innerHTML = ''; toolbar.hidden = true;
+  T.setStatus(statusEl, 'جارِ تحميل التفسير…');
+  Promise.all([
+    getJSON('https://api.alquran.cloud/v1/surah/' + n + '/quran-uthmani'),
+    getJSON('https://api.alquran.cloud/v1/surah/' + n + '/ar.muyassar')
+  ]).then(function(res){
+    var a = ayahsOf(res[0]), t = ayahsOf(res[1]);
+    validate(a, t);
+    $('meta').textContent = 'عدد الآيات: ' + a.length;
+    statusEl.style.display = 'none';
+    var frag = document.createDocumentFragment(), basmalaText = '';
+    a.forEach(function(ay, i){
+      var sp = splitBasmala(ay.text, ay.numberInSurah); if(sp.basmala) basmalaText = sp.basmala;
+      var ayText = sp.text;
+      var d = document.createElement('article'); d.className = 'ayah'; d.id = 'ayah-' + ay.numberInSurah;
+      d.innerHTML = '<div class="ayah-head"><div class="num" aria-label="الآية ' + ay.numberInSurah + '">' + ay.numberInSurah + '</div>' +
+        '<button type="button" class="btn btn-ghost btn-sm copy-ayah">نسخ</button></div>' +
+        '<div class="ayah-text"></div><div class="tafsir"><b>التفسير</b><span></span></div>';
+      d.querySelector('.ayah-text').textContent = ayText;
+      d.querySelector('.tafsir span').textContent = t[i].text;
+      d.querySelector('.copy-ayah').addEventListener('click', function(){
+        var txt = ayText + ' (سورة ' + name + ': ' + ay.numberInSurah + ')\n\nالتفسير الميسّر: ' + t[i].text;
+        T.copy(txt).then(function(){ T.toast('تم نسخ الآية مع تفسيرها'); }, function(){ T.toast('تعذّر النسخ'); });
+      });
+      frag.appendChild(d);
+    });
+    if(n !== 1 && n !== 9){
+      var bs = document.createElement('div'); bs.className = 'basmala'; bs.setAttribute('aria-label', 'البسملة'); bs.textContent = basmalaText || BASMALA_FALLBACK;
+      listEl.appendChild(bs);
+    }
+    listEl.appendChild(frag);
+    toolbar.hidden = false;
+    var m = /^#ayah-(\d{1,3})$/.exec(location.hash);
+    if(m) setTimeout(function(){ goToAyah(parseInt(m[1], 10)); }, 50);
+    var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if(wantPdf && touch){
+      $('pdfBar').querySelector('p').textContent = 'اضغط الزرار ثم اختر «حفظ كملف PDF» (Save as PDF) من نافذة الطباعة.';
+    }
+    if(wantPdf && !touch){
+      var go = function(){ setTimeout(function(){ window.print(); }, 500); };
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+    }
+  }).catch(showError);
+}
+window.addEventListener('online', function(){ if(!listEl.children.length) load(); });
+load();
+})();
 </script>
 </body>
 </html>

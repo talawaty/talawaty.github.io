@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>المؤذنون — تلاوتي</title>
 <meta name="description" content="استمع أو حمّل الأذان بصوت مجموعة من كبار المؤذنين.">
+<link rel="canonical" href="https://talawaty.github.io/muezzins.html">
 <meta property="og:site_name" content="تلاوتي">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
@@ -17,91 +19,84 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="common.css?v=3b1fc6a3">
 <style>
-  
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{background:radial-gradient(1200px 600px at 50% -10%,var(--bg-2),var(--bg) 60%);color:var(--cream);font-family:'Tajawal',sans-serif;min-height:100vh;}
-  .wrap{max-width:700px;margin:0 auto;padding:36px 20px 80px;}
-  .topnav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:28px;}
-  .topnav a,.theme-btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;font-family:'Tajawal',sans-serif;cursor:pointer;transition:transform .12s ease;}
-  .topnav a:active,.theme-btn:active{transform:scale(.94);}
-  .topnav a.active{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1207;border-color:transparent;}
-  .kicker{font-family:'Reem Kufi',sans-serif;color:var(--gold-soft);text-align:center;margin:0 0 8px;}
-  h1{font-family:'Reem Kufi',sans-serif;font-size:clamp(26px,5vw,36px);text-align:center;margin:0 0 8px;}
-  .sub{text-align:center;color:var(--muted);margin:0 0 26px;font-size:14px;}
-  .status{text-align:center;color:var(--muted);padding:26px 0;font-size:15px;}
-  .list{display:flex;flex-direction:column;gap:10px;}
-  .m-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--cream);text-decoration:none;}
-  .m-item:active{transform:scale(.98);}
-  .m-name{font-weight:700;font-size:16px;}
-  .m-arrow{color:var(--gold-soft);font-size:18px;}
-
-  .soon-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:50px 0;}
-  .soon-text{
-    font-family:'Reem Kufi',sans-serif;
-    font-size:clamp(30px,8vw,46px);
-    color:var(--gold-soft);
-    background:linear-gradient(90deg,var(--gold),var(--gold-soft),var(--cream),var(--gold-soft),var(--gold));
-    background-size:300% 100%;
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    animation:shine 3s linear infinite, pulse 2.2s ease-in-out infinite;
-  }
-  @keyframes shine{0%{background-position:0% 50%;}100%{background-position:300% 50%;}}
-  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
-  .soon-sub{color:var(--muted);font-size:14px;text-align:center;max-width:320px;}
+.list{display:flex;flex-direction:column;gap:10px;}
+.m-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--cream);text-decoration:none;box-shadow:var(--shadow);}
+.m-item:hover{border-color:var(--gold-text);}
+.m-item:active{transform:scale(.99);}
+.m-main{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.m-name{font-weight:700;font-size:17px;}
+.m-bio{color:var(--muted);font-size:13px;line-height:1.7;}
+.m-arrow{color:var(--gold-text);font-size:18px;flex-shrink:0;}
+.wa-link{display:inline-block;margin-top:4px;font-weight:700;text-decoration:none;}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="topnav">
-    <a href="index.html">الرئيسية</a>
-    <a href="muezzins.html" class="active">المؤذنين</a>
-    <a href="duas.html">أدعية</a>
-    <a href="about.html">من نحن</a>
-    <a href="contact.html">تواصل معنا</a>
-    <button aria-label="تبديل الوضع الليلي والنهاري" class="theme-btn" id="themeBtn">🌙</button>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="wrap" style="--w:700px">
+<header class="site-header">
+  <nav class="topnav" aria-label="التنقل الرئيسي">
+    <a href="index.html">الرئيسية</a><a href="reciter.html">القراء</a><a href="muezzins.html" aria-current="page">المؤذنون</a><a href="duas.html">الأدعية</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
   </nav>
-
+</header>
+<main id="main">
+<div class="hero">
   <p class="kicker">الأذان</p>
   <h1>المؤذنون</h1>
   <p class="sub">استمع أو حمّل الأذان بصوت نخبة من المؤذنين</p>
-  <p class="sub"><a href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener" style="color: var(--gold-soft); font-weight:700;">📢 تابعنا على قناة واتساب</a></p>
-
-  <div id="status" class="status" style="display:none;"></div>
-  <div class="list" id="list"></div>
-
+  <p class="sub"><a class="wa-link" href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener">📢 تابعنا على قناة واتساب</a></p>
 </div>
-
+<div id="status" class="status" role="status" aria-live="polite">جارِ تحميل قائمة المؤذنين…</div>
+<div class="list" id="list"></div>
+</main>
+<footer class="site-footer">
+  <a href="privacy.html">سياسة الخصوصية</a><span class="sep">·</span><a href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener">📢 قناة واتساب</a>
+</footer>
+</div>
+<script src="common.js?v=b1bba67a"></script>
 <script>
-fetch('adhan-data.json?v=' + Math.floor(Date.now()/300000))
-  .then(r => r.json())
-  .then(data => {
-    const list = document.getElementById('list');
-    if (!data.length) {
-      list.innerHTML = '<div class="soon-wrap"><div class="soon-text">قريبًا…</div>' +
-        '<p class="soon-sub">جارِ إضافة الأذان بأصوات نخبة من المؤذنين، تابعونا.</p></div>';
+(function(){
+'use strict';
+var T = Talawaty, $ = T.$;
+var statusEl = $('status'), list = $('list');
+var SLUG_RE = /^[A-Za-z0-9_-]{1,80}$/;
+
+function snippet(s){
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  return s.length > 90 ? s.slice(0, 90).replace(/\s+\S*$/, '') + '…' : s;
+}
+function load(){
+  list.innerHTML = '';
+  T.setStatus(statusEl, 'جارِ تحميل قائمة المؤذنين…');
+  T.fetchRetry('adhan-data.json?v=' + Math.floor(Date.now() / 300000), null, 2).then(function(r){ return r.json(); }).then(function(data){
+    if(!Array.isArray(data)) throw new Error('bad-json');
+    var items = data.filter(function(m){ return m && typeof m.slug === 'string' && SLUG_RE.test(m.slug) && typeof m.name === 'string' && m.name.trim(); });
+    if(data.length && !items.length) throw new Error('bad-items');
+    if(!items.length){
+      T.setStatus(statusEl, 'جارٍ إضافة الأذان بأصوات نخبة من المؤذنين، تابعونا.', '', null, 'لا يوجد مؤذنون حاليًا');
       return;
     }
-    list.innerHTML = data.map(m =>
-      '<a class="m-item" href="adhan.html?slug=' + encodeURIComponent(m.slug) + '">' +
-      '<span class="m-name">' + m.name.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</span>' +
-      '<span class="m-arrow">←</span></a>'
-    ).join('');
-  })
-  .catch(() => {
-    document.getElementById('list').innerHTML = '<div class="soon-wrap"><div class="soon-text">قريبًا…</div>' +
-      '<p class="soon-sub">جارِ إضافة الأذان بأصوات نخبة من المؤذنين، تابعونا.</p></div>';
+    statusEl.style.display = 'none';
+    var frag = document.createDocumentFragment();
+    items.forEach(function(m){
+      var a = document.createElement('a'); a.className = 'm-item'; a.href = 'adhan.html?slug=' + encodeURIComponent(m.slug);
+      var main = document.createElement('span'); main.className = 'm-main';
+      var nm = document.createElement('span'); nm.className = 'm-name'; nm.textContent = m.name;
+      main.appendChild(nm);
+      var sn = snippet(m.bio);
+      if(sn){ var b = document.createElement('span'); b.className = 'm-bio'; b.textContent = sn; main.appendChild(b); }
+      var ar = document.createElement('span'); ar.className = 'm-arrow'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '←';
+      a.appendChild(main); a.appendChild(ar); frag.appendChild(a);
+    });
+    list.appendChild(frag);
+  }).catch(function(){
+    T.setStatus(statusEl, navigator.onLine ? 'حدثت مشكلة أثناء قراءة بيانات المؤذنين. حاول مرة أخرى بعد قليل.' : 'لا يوجد اتصال بالإنترنت حاليًا.', 'error', load, 'تعذّر تحميل قائمة المؤذنين');
   });
-
-(function(){
-  const root=document.documentElement, btn=document.getElementById('themeBtn');
-  try{const t=localStorage.getItem('theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
-  const sync=()=>{btn.textContent=root.getAttribute('data-theme')==='light'?'🌙':'☀️';}; sync();
-  btn.addEventListener('click',()=>{const nt=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',nt);try{localStorage.setItem('theme',nt);}catch(e){}sync();});
+}
+window.addEventListener('online', function(){ if(!list.children.length) load(); });
+load();
 })();
 </script>
 </body>

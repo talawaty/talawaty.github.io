@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>من نحن — تلاوتي</title>
 <meta name="description" content="تلاوتي موقع مجاني لتحميل والاستماع إلى القرآن الكريم بصوت نخبة من القراء، بهدف تسهيل وصول الجميع لكتاب الله في أي وقت ومكان.">
+<link rel="canonical" href="https://talawaty.github.io/about.html">
 <meta property="og:site_name" content="تلاوتي">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
@@ -17,112 +19,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg: #0f2b28; --bg-2: #123833; --panel: #16403a;
-  --gold: #c9a24b; --gold-soft: #e4c979; --cream: #f6f1e4;
-  --muted: #a9c2bc; --line: rgba(246,241,228,0.12);
-}
-:root[data-theme="light"]{
-  --bg:#f6f1e4; --bg-2:#fbf8ef; --panel:#ffffff; --gold:#a8822c; --gold-soft:#c9a24b;
-  --cream:#1c2b28; --muted:#5d716c; --line:rgba(28,43,40,0.14);
-}
-
-  
-  .theme-btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;font-family:'Tajawal',sans-serif;cursor:pointer;transition:transform .12s ease;}
-  .theme-btn:active{transform:scale(.94);}
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background: radial-gradient(1200px 600px at 50% -10%, var(--bg-2), var(--bg) 60%);
-    color: var(--cream); font-family: 'Tajawal', sans-serif; min-height:100vh;
-  }
-
-  .wrap{max-width: 640px; margin: 0 auto; padding: 48px 20px 80px;}
-  .kicker{font-family:'Reem Kufi', sans-serif; color: var(--gold-soft); font-size: 15px; margin: 0 0 10px; text-align:center;}
-  h1{font-family:'Reem Kufi', sans-serif; font-size: clamp(26px, 5vw, 36px); margin: 0 0 30px; text-align:center; line-height:1.4;}
-
-  .panel{
-    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
-    padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); margin-bottom: 18px;
-  }
-  .panel h2{font-size:17px; margin: 0 0 10px; color: var(--gold-soft);}
-  .panel p{color: var(--cream); line-height:1.95; margin: 0; font-size:15px;}
-
-  .back-link{display:block; text-align:center; margin-top: 24px; color: var(--muted); font-size: 13px; text-decoration:none;}
-  .back-link:hover{color: var(--gold-soft);}
-  .topnav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:28px;}
-  .topnav a{
-    background: var(--panel);
-    border: 1px solid var(--line);
-    color: var(--muted);
-    text-decoration:none;
-    font-size: 14px;
-    font-weight:700;
-    padding: 10px 18px;
-    border-radius: 999px;
-    transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
-  }
-  .topnav a:active{ transform: scale(0.94); }
-  .topnav a.active{
-    background: linear-gradient(180deg, var(--gold-soft), var(--gold));
-    color: #1a1207;
-    border-color: transparent;
-  }
-</style>
+<link rel="stylesheet" href="common.css?v=3b1fc6a3">
 </head>
 <body>
-<div class="wrap">
-  <nav class="topnav">
-    <a href="index.html">الرئيسية</a>
-    <a href="about.html" class="active">من نحن</a>
-    <a href="muezzins.html">المؤذنين</a>
-    <a href="duas.html">أدعية</a>
-    <a href="contact.html">تواصل معنا</a>
-    <button aria-label="تبديل الوضع الليلي والنهاري" class="theme-btn" id="themeBtn">🌙</button>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="wrap" style="--w:640px">
+<header class="site-header">
+  <nav class="topnav" aria-label="التنقل الرئيسي">
+    <a href="index.html">الرئيسية</a><a href="reciter.html">القراء</a><a href="muezzins.html">المؤذنون</a><a href="duas.html">الأدعية</a><a href="about.html" aria-current="page">من نحن</a><a href="contact.html">تواصل معنا</a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
   </nav>
-  <p class="kicker">تلاوتي</p>
-  <h1>من نحن</h1>
-
-  <div class="panel">
-    <h2>هدف الموقع</h2>
-    <p>"تلاوتي" موقع مجاني بالكامل، هدفه تسهيل وصول القرآن الكريم لأي شخص، في أي مكان، بصوت مجموعة من القراء المعروفين. تقدر تبحث عن السورة أو القارئ اللي تحبه، وتستمع مباشرة من الموقع أو تحمّل الملف الصوتي على جهازك مجانًا وبدون أي تسجيل.</p>
-  </div>
-
-  <div class="panel">
-    <h2>مصدر التلاوات</h2>
-    <p>الملفات الصوتية المتاحة على الموقع مقدَّمة عبر الروابط المباشرة لمنصة mp3quran.net، وهي منصة معروفة ومتخصصة في إتاحة تلاوات القرآن الكريم. نحن لا نستضيف الملفات الصوتية بأنفسنا، بل نوفر واجهة بحث سهلة توصلك لها مباشرة.</p>
-  </div>
-
-  <div class="panel">
-    <h2>سياسة الإعلانات</h2>
-    <p>يعرض الموقع إعلانات لتغطية تكاليف الاستمرار والتطوير، ونحرص قدر الإمكان على استبعاد الإعلانات غير اللائقة. لو صادفت إعلانًا غير مناسب، يسعدنا إبلاغك لنا عبر صفحة "تواصل معنا".</p>
-  </div>
-
-  <div class="panel">
-    <h2>تواصل معنا</h2>
-    <p>لأي استفسار، أو للإبلاغ عن رابط لا يعمل، أو اقتراح لتطوير الموقع، يمكنك التواصل معنا في أي وقت من <a href="contact.html" style="color: var(--gold-soft);">صفحة تواصل معنا</a>.</p>
-    <p style="margin-top:12px;">تابع كل جديد على الموقع عبر <a href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener" style="color: var(--gold-soft); font-weight:700;">قناتنا على واتساب</a>.</p>
-  </div>
-
-  <a class="back-link" href="index.html">رجوع للصفحة الرئيسية</a>
-  <a class="back-link" href="privacy.html" style="margin-top:8px;">سياسة الخصوصية</a>
+</header>
+<main id="main">
+<div class="hero"><p class="kicker">تلاوتي</p><h1>من نحن</h1></div>
+<div class="panel">
+  <h2>هدف الموقع</h2>
+  <p>"تلاوتي" موقع مجاني بالكامل، هدفه تسهيل وصول القرآن الكريم لأي شخص، في أي مكان، بصوت مجموعة من القراء المعروفين. تقدر تبحث عن السورة أو القارئ اللي تحبه، وتستمع مباشرة من الموقع أو تحمّل الملف الصوتي على جهازك مجانًا وبدون أي تسجيل.</p>
 </div>
-
-<script>
-(function(){
-  var root=document.documentElement, btn=document.getElementById('themeBtn');
-  try{var t=localStorage.getItem('theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
-  if(!btn) return;
-  function sync(){btn.textContent=root.getAttribute('data-theme')==='light'?'\ud83c\udf19':'\u2600\ufe0f';}
-  sync();
-  btn.addEventListener('click',function(){
-    var nt=root.getAttribute('data-theme')==='light'?'dark':'light';
-    root.setAttribute('data-theme',nt);
-    try{localStorage.setItem('theme',nt);}catch(e){}
-    sync();
-  });
-})();
-</script>
+<div class="panel">
+  <h2>مصدر التلاوات</h2>
+  <p>تلاوات القرآن الكريم المتاحة على الموقع مقدَّمة عبر الروابط المباشرة لمنصة mp3quran.net، وهي منصة معروفة ومتخصصة في إتاحة تلاوات القرآن الكريم، فنحن لا نستضيف هذه التلاوات بأنفسنا بل نوفر واجهة بحث سهلة توصلك لها مباشرة. أما ملفات الأذان فمستضافة على الموقع نفسه.</p>
+</div>
+<div class="panel">
+  <h2>مجاني بالكامل</h2>
+  <p>تلاوتي موقع مجاني تمامًا لوجه الله تعالى: لا إعلانات، ولا اشتراكات، ولا أي أرباح، ولا نطلب منك أي بيانات شخصية.</p>
+</div>
+<div class="panel">
+  <h2>تواصل معنا</h2>
+  <p>لأي استفسار، أو للإبلاغ عن رابط لا يعمل، أو اقتراح لتطوير الموقع، يمكنك التواصل معنا في أي وقت من <a href="contact.html">صفحة تواصل معنا</a>.</p>
+  <p>تابع كل جديد على الموقع عبر <a href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener" style="font-weight:700">قناتنا على واتساب</a>.</p>
+</div>
+<a class="back-link" href="index.html">رجوع للصفحة الرئيسية</a>
+<a class="back-link" href="privacy.html" style="margin-top:8px">سياسة الخصوصية</a>
+</main>
+<footer class="site-footer">
+  <a href="privacy.html">سياسة الخصوصية</a><span class="sep">·</span><a href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener">📢 قناة واتساب</a>
+</footer>
+</div>
+<script src="common.js?v=b1bba67a"></script>
 </body>
 </html>

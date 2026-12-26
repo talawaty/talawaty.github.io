@@ -6,27 +6,32 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>إدارة الأذان</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0f2b28;--panel:#16403a;--gold:#c9a24b;--gold-soft:#e4c979;--cream:#f6f1e4;--muted:#a9c2bc;--line:rgba(246,241,228,0.15);--red:#e0685a;}
+  :root{--bg:#0f2b28;--panel:#16403a;--gold:#c9a24b;--gold-soft:#e4c979;--gold-text:#e4c979;--cream:#f6f1e4;--muted:#a9c2bc;--line:rgba(246,241,228,0.18);--red:#ff9b8d;--ok:#8fd19e;color-scheme:dark;}
+  :root[data-theme="light"]{--bg:#f6f1e4;--panel:#ffffff;--gold:#a8822c;--gold-soft:#c9a24b;--gold-text:#7a5a10;--cream:#1c2b28;--muted:#51655f;--line:rgba(28,43,40,0.2);--red:#b3382a;--ok:#2c7a43;color-scheme:light;}
   *{box-sizing:border-box;}
-  body{margin:0;background:var(--bg);color:var(--cream);font-family:'Tajawal',sans-serif;padding:24px 16px 60px;}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;padding:24px 16px 60px;line-height:1.6;}
   .wrap{max-width:560px;margin:0 auto;}
   h1{font-size:20px;margin:0 0 4px;}
   .note{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:22px;}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;}
-  label{display:block;font-size:13px;color:var(--gold-soft);margin-bottom:6px;}
-  input[type=text],input[type=password],textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--cream);padding:12px;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:15px;margin-bottom:14px;}
+  .panel[hidden]{display:none;}
+  label{display:block;font-size:13px;color:var(--gold-text);margin-bottom:6px;}
+  input[type=text],input[type=password],textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--cream);padding:12px;border-radius:10px;font-family:inherit;font-size:16px;margin-bottom:14px;}
   textarea{min-height:70px;resize:vertical;}
   input[type=file]{width:100%;margin-bottom:14px;color:var(--muted);font-size:14px;}
-  button{width:100%;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1207;border:none;font-weight:700;font-size:15px;padding:13px;border-radius:12px;cursor:pointer;font-family:'Tajawal',sans-serif;}
-  button:disabled{opacity:0.5;}
+  button{width:100%;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1207;border:none;font-weight:700;font-size:15px;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;}
+  button:disabled{opacity:0.5;cursor:not-allowed;}
+  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px;font-size:13px;}
+  :focus-visible{outline:3px solid var(--gold-text);outline-offset:2px;}
   .status{margin-top:14px;font-size:14px;line-height:1.8;white-space:pre-wrap;}
-  .status.ok{color:#8fd19e;}
+  .status.ok{color:var(--ok);}
   .status.err{color:var(--red);}
-  .list-item{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px;}
-  .del{background:transparent;color:var(--red);border:1px solid var(--red);width:auto;padding:6px 12px;font-size:12px;border-radius:8px;}
+  .list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px;word-break:break-all;}
+  .del{background:transparent;color:var(--red);border:1px solid var(--red);width:auto;padding:6px 12px;font-size:12px;border-radius:8px;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -35,146 +40,287 @@
   <p class="note">هذه الصفحة سرية وغير مرتبطة بأي مكان ظاهر في الموقع. أي شخص معه الرابط ومعه مفتاحك يقدر يستخدمها، فاحتفظ بالرابط لنفسك.</p>
 
   <div class="panel">
-    <label>مفتاح GitHub (Token) — يُحفظ في هذا التبويب فقط ويُمسح لما تقفله</label>
-    <input type="password" id="token" placeholder="ghp_xxxxxxxxxxxx">
-    <p class="note" style="margin:0;">
+    <label for="token">مفتاح GitHub (Token) — يُحفظ في هذا التبويب فقط ويُمسح لما تقفله</label>
+    <input type="password" id="token" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+    <p class="note" style="margin:0 0 12px;">
       لو معملتش واحد قبل كده: روح على
       github.com/settings/personal-access-tokens/new
       → اختر "Fine-grained token" → في "Repository access" اختر
       "Only select repositories" وحدد talawaty.github.io فقط →
       في "Permissions" فعّل "Contents: Read and write" → أنشئ التوكن،
       وانسخه والصقه هنا (بيتحفظ في التبويب ده بس، ولما تقفله هتلصقه من جديد).
+      <br><b>تنبيه:</b> اختر مدة صلاحية قصيرة (مثلًا 7 أيام)، ولا تشاركه مع أحد، واحذفه من GitHub بعد الانتهاء؛ لأن أي توكن بصلاحية Contents على هذا المستودع يقدر يعدّل ملفات الموقع كلها.
     </p>
+    <button type="button" class="ghost" id="forgetToken">نسيان المفتاح من هذا التبويب</button>
   </div>
 
   <div class="panel">
-    <label>اسم المؤذن</label>
-    <input type="text" id="name" placeholder="مثال: علي أحمد ملا">
-    <label>نبذة عنه (اختياري)</label>
-    <textarea id="bio" placeholder="مؤذن المسجد الحرام، يُلقّب بـ..."></textarea>
-    <label>ملف الأذان (MP3)</label>
+    <label for="name">اسم المؤذن</label>
+    <input type="text" id="name" placeholder="مثال: علي أحمد ملا" maxlength="80">
+    <label for="bio">نبذة عنه (اختياري)</label>
+    <textarea id="bio" placeholder="مؤذن المسجد الحرام، يُلقّب بـ..." maxlength="600"></textarea>
+    <label for="file">ملف الأذان (MP3)</label>
     <input type="file" id="file" accept="audio/mpeg,audio/mp3,.mp3">
-    <button id="submitBtn">رفع وإضافة</button>
-    <div id="status" class="status"></div>
+    <button type="button" id="submitBtn">رفع وإضافة</button>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
   </div>
 
   <div class="panel">
     <label>المؤذنون المضافون حاليًا</label>
     <div id="list">جارِ التحميل…</div>
   </div>
-</div>
 
+  <div class="panel" id="orphanPanel" hidden>
+    <label>ملفات صوتية غير مرتبطة بأي مؤذن</label>
+    <p class="note" style="margin-top:0">هذه ملفات موجودة في المستودع ولا يشير إليها adhan-data.json (مثلًا بعد فشل حذف). يمكن حذفها بأمان.</p>
+    <div id="orphans"></div>
+  </div>
+</div>
 <script>
-const OWNER='talawaty', REPO='talawaty.github.io', BRANCH='main';
-const API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-const tokenEl=document.getElementById('token');
+(function(){
+'use strict';
+var OWNER = 'talawaty', REPO = 'talawaty.github.io', BRANCH = 'main';
+var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
+var DATA_PATH = 'adhan-data.json', AUDIO_DIR = 'audio/adhan';
+var FILE_RE = /^audio\/adhan\/[A-Za-z0-9._-]+\.mp3$/;
+var MAX_MB = 25;
+var busy = false;
+var $ = function(id){ return document.getElementById(id); };
+var tokenEl = $('token');
+
+/* ---------- المفتاح: sessionStorage فقط (لا يُحفظ بشكل دائم ولا يُكتب في الكود) ---------- */
 try{ localStorage.removeItem('gh_token'); }catch(e){}
 try{ tokenEl.value = sessionStorage.getItem('gh_token') || ''; }catch(e){}
-tokenEl.addEventListener('input', ()=>{ try{ sessionStorage.setItem('gh_token', tokenEl.value); }catch(e){} });
+tokenEl.addEventListener('input', function(){ try{ sessionStorage.setItem('gh_token', tokenEl.value); }catch(e){} });
+$('forgetToken').addEventListener('click', function(){
+  tokenEl.value = ''; try{ sessionStorage.removeItem('gh_token'); }catch(e){}
+  setStatus('تم مسح المفتاح من هذا التبويب.', 'ok');
+});
 
-function headers(){
-  return { 'Authorization':'Bearer '+tokenEl.value.trim(), 'Accept':'application/vnd.github+json' };
+/* ---------- واجهة ---------- */
+function setStatus(msg, cls){ var s = $('status'); s.textContent = msg; s.className = 'status ' + (cls || ''); }
+function setBusy(b){
+  busy = b;
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-lock], #submitBtn'), function(x){ x.disabled = b; });
 }
-function setStatus(msg, cls){
-  const s=document.getElementById('status');
-  s.textContent=msg; s.className='status '+(cls||'');
+window.addEventListener('beforeunload', function(e){ if(busy){ e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- GitHub API ---------- */
+function UserError(msg){ var e = new Error(msg); e.userMessage = msg; return e; }
+function authHeaders(json){
+  var h = { 'Accept': 'application/vnd.github+json' };
+  var t = tokenEl.value.trim();
+  if(t){
+    if(!/^[\x21-\x7E]+$/.test(t)) throw UserError('المفتاح يحتوي على رموز غير صالحة (مسافات أو حروف غير إنجليزية). انسخه من جديد.');
+    h['Authorization'] = 'Bearer ' + t;
+  }
+  if(json) h['Content-Type'] = 'application/json';
+  return h;
+}
+function explain(status){
+  if(status === 401) return 'المفتاح غير صالح أو منتهي الصلاحية (401).';
+  if(status === 403) return 'لا توجد صلاحية أو تم تجاوز حد الطلبات (403). تأكد أن المفتاح عليه صلاحية Contents: Read and write.';
+  if(status === 404) return 'لم يتم العثور على المستودع أو الملف، أو أن المفتاح لا يملك صلاحية الوصول إليه (404).';
+  if(status === 409 || status === 422) return 'تعارض: الملف تغيّر من مكان آخر أثناء العملية (' + status + ').';
+  if(status >= 500) return 'خدمة GitHub غير متاحة مؤقتًا (' + status + '). حاول بعد قليل.';
+  return 'رد غير متوقع من GitHub (' + status + ').';
+}
+async function gh(method, path, body){
+  var opts = { method: method, headers: authHeaders(!!body), cache: 'no-store' };
+  if(body) opts.body = JSON.stringify(body);
+  var res;
+  try{ res = await fetch(API + encodeURI(path) + (method === 'GET' ? (path.indexOf('?') === -1 ? '?' : '&') + 'ref=' + BRANCH : ''), opts); }
+  catch(e){ if(e && e.userMessage) throw e; throw UserError('تعذّر الاتصال بـ GitHub. تحقق من الإنترنت.'); }
+  return res;
+}
+function toBase64Utf8(str){
+  var bytes = new TextEncoder().encode(str), bin = '';
+  for(var i = 0; i < bytes.length; i += 0x8000){ bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); }
+  return btoa(bin);
+}
+function fromBase64Utf8(b64){
+  var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
 }
 function fileToBase64(file){
-  return new Promise((resolve,reject)=>{
-    const r=new FileReader();
-    r.onload=()=>resolve(r.result.split(',')[1]);
-    r.onerror=reject;
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){ resolve(String(r.result).split(',')[1]); };
+    r.onerror = function(){ reject(UserError('تعذّرت قراءة الملف من جهازك.')); };
     r.readAsDataURL(file);
   });
 }
-async function getJsonFile(){
-  const res=await fetch(API+'adhan-data.json?ref='+BRANCH, {headers: headers()});
-  if(res.status===404) return {sha:null, data:[]};
-  if(!res.ok) throw new Error('تعذّر قراءة ملف البيانات ('+res.status+')');
-  const j=await res.json();
-  const data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
-  return {sha:j.sha, data};
+async function readData(){
+  var res = await gh('GET', DATA_PATH);
+  if(res.status === 404) return { sha: null, data: [] };
+  if(!res.ok) throw UserError('تعذّر قراءة ملف البيانات: ' + explain(res.status));
+  var j = await res.json(), data;
+  try{ data = JSON.parse(fromBase64Utf8(j.content || '')); }catch(e){ throw UserError('ملف adhan-data.json غير صالح (ليس JSON سليمًا)، ولن يتم تعديله حفاظًا على البيانات. أصلحه يدويًا أولًا.'); }
+  if(!Array.isArray(data)) throw UserError('ملف adhan-data.json ليس قائمة، ولن يتم تعديله حفاظًا على البيانات.');
+  return { sha: j.sha, data: data };
 }
-async function putFile(path, base64content, message, sha){
-  const body={ message, content: base64content, branch: BRANCH };
-  if(sha) body.sha=sha;
-  const res=await fetch(API+encodeURI(path), { method:'PUT', headers: Object.assign({'Content-Type':'application/json'}, headers()), body: JSON.stringify(body) });
-  if(!res.ok){ const t=await res.text(); throw new Error('فشل الرفع ('+res.status+'): '+t.slice(0,200)); }
+async function putFile(path, base64, message, sha){
+  var body = { message: message, content: base64, branch: BRANCH };
+  if(sha) body.sha = sha;
+  var res = await gh('PUT', path, body);
+  if(!res.ok){ var e = UserError('فشل رفع/حفظ الملف: ' + explain(res.status)); e.status = res.status; throw e; }
   return res.json();
 }
 async function deleteFile(path, sha, message){
-  const res=await fetch(API+encodeURI(path), { method:'DELETE', headers: Object.assign({'Content-Type':'application/json'}, headers()), body: JSON.stringify({message, sha, branch: BRANCH}) });
-  if(!res.ok){ const t=await res.text(); throw new Error('فشل الحذف: '+t.slice(0,200)); }
+  var res = await gh('DELETE', path, { message: message, sha: sha, branch: BRANCH });
+  if(!res.ok) throw UserError('فشل حذف الملف ' + path + ': ' + explain(res.status));
 }
-
-async function refreshList(){
-  const listEl=document.getElementById('list');
-  try{
-    const {data}=await getJsonFile();
-    if(!data.length){ listEl.textContent='لا يوجد مؤذنون مضافون بعد.'; return; }
-    listEl.innerHTML='';
-    data.forEach(m=>{
-      const row=document.createElement('div'); row.className='list-item';
-      row.innerHTML='<span>'+m.name.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</span>';
-      const btn=document.createElement('button'); btn.className='del'; btn.textContent='حذف';
-      btn.addEventListener('click', ()=>removeMuezzin(m));
-      row.appendChild(btn);
-      listEl.appendChild(row);
-    });
-  }catch(e){ listEl.textContent='تعذّر تحميل القائمة: '+e.message; }
+async function listAudio(){
+  var res = await gh('GET', AUDIO_DIR);
+  if(res.status === 404) return [];
+  if(!res.ok) throw UserError('تعذّر قراءة مجلد الصوتيات: ' + explain(res.status));
+  var arr = await res.json();
+  return (Array.isArray(arr) ? arr : []).filter(function(f){ return f.type === 'file' && FILE_RE.test(f.path); }).map(function(f){ return { path: f.path, sha: f.sha, size: f.size }; });
 }
-
-async function removeMuezzin(m){
-  if(!confirm('تأكيد حذف '+m.name+'؟')) return;
-  try{
-    setStatus('جارِ الحذف…');
-    const {sha, data}=await getJsonFile();
-    const next=data.filter(x=>x.slug!==m.slug);
-    await putFile('adhan-data.json', btoa(unescape(encodeURIComponent(JSON.stringify(next,null,2)))), 'حذف مؤذن: '+m.name, sha);
-    try{
-      const fres=await fetch(API+encodeURI(m.file), {headers: headers()});
-      if(fres.ok){ const fj=await fres.json(); await deleteFile(m.file, fj.sha, 'حذف ملف أذان: '+m.name); }
-    }catch(e){}
-    setStatus('تم الحذف.', 'ok');
-    refreshList();
-  }catch(e){ setStatus('خطأ: '+e.message, 'err'); }
-}
-
-document.getElementById('submitBtn').addEventListener('click', async ()=>{
-  const name=document.getElementById('name').value.trim();
-  const bio=document.getElementById('bio').value.trim();
-  const fileInput=document.getElementById('file');
-  const btn=document.getElementById('submitBtn');
-  if(!tokenEl.value.trim()){ setStatus('محتاج تحط مفتاح GitHub الأول.', 'err'); return; }
-  if(!name){ setStatus('اكتب اسم المؤذن.', 'err'); return; }
-  if(!fileInput.files.length){ setStatus('اختر ملف MP3.', 'err'); return; }
-  const file=fileInput.files[0];
-  btn.disabled=true;
-  try{
-    setStatus('جارِ رفع ملف الصوت… ('+(file.size/1024/1024).toFixed(1)+' MB)');
-    const slug='adhan-'+Date.now();
-    const path='audio/adhan/'+slug+'.mp3';
-    const base64=await fileToBase64(file);
-    await putFile(path, base64, 'إضافة أذان: '+name);
-
-    setStatus('جارِ تحديث القائمة…');
-    const {sha, data}=await getJsonFile();
-    data.push({slug, name, bio, file: path});
-    await putFile('adhan-data.json', btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)))), 'إضافة مؤذن للقائمة: '+name, sha);
-
-    setStatus('تم بنجاح! هيظهر على الموقع خلال حوالي 10 دقايق.\nرابط الصفحة: adhan.html?slug='+slug, 'ok');
-    document.getElementById('name').value='';
-    document.getElementById('bio').value='';
-    fileInput.value='';
-    refreshList();
-  }catch(e){
-    setStatus('خطأ: '+e.message, 'err');
-  }finally{
-    btn.disabled=false;
+// قراءة ← تعديل ← حفظ، مع إعادة محاولة واحدة عند تعارض النسخة (409/422)
+async function updateData(mutator, message){
+  for(var attempt = 0; attempt < 2; attempt++){
+    var cur = await readData();
+    var next = mutator(cur.data.slice());
+    try{ return await putFile(DATA_PATH, toBase64Utf8(JSON.stringify(next, null, 2)), message, cur.sha); }
+    catch(e){ if((e.status === 409 || e.status === 422) && attempt === 0) continue; throw e; }
   }
-});
+}
 
-refreshList();
+/* ---------- العرض ---------- */
+function validEntry(m){ return m && typeof m === 'object' && typeof m.slug === 'string' && typeof m.name === 'string'; }
+async function refreshAll(){
+  var listEl = $('list'), orphEl = $('orphans');
+  try{
+    var cur = await readData(), files = await listAudio();
+    var entries = cur.data.filter(validEntry);
+    listEl.textContent = '';
+    if(!entries.length) listEl.textContent = 'لا يوجد مؤذنون مضافون بعد.';
+    entries.forEach(function(m){
+      var row = document.createElement('div'); row.className = 'list-item';
+      var span = document.createElement('span'); span.textContent = m.name; row.appendChild(span);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'del'; btn.textContent = 'حذف'; btn.setAttribute('data-lock', '');
+      btn.addEventListener('click', function(){ removeMuezzin(m.slug); });
+      row.appendChild(btn); listEl.appendChild(row);
+    });
+    var used = {}; cur.data.forEach(function(m){ if(m && typeof m.file === 'string') used[m.file] = true; });
+    var orphans = files.filter(function(f){ return !used[f.path]; });
+    orphEl.textContent = '';
+    $('orphanPanel').hidden = !orphans.length;
+    orphans.forEach(function(f){
+      var row = document.createElement('div'); row.className = 'list-item';
+      var span = document.createElement('span'); span.textContent = f.path + ' (' + (f.size / 1048576).toFixed(1) + ' MB)'; row.appendChild(span);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'del'; btn.textContent = 'حذف الملف'; btn.setAttribute('data-lock', '');
+      btn.addEventListener('click', function(){ removeOrphan(f.path); });
+      row.appendChild(btn); orphEl.appendChild(row);
+    });
+  }catch(e){ listEl.textContent = 'تعذّر تحميل القائمة: ' + (e.userMessage || e.message); }
+}
+
+/* ---------- الحذف (آمن ومتسق) ----------
+   1) نقرأ البيانات ونتأكد أن المؤذن موجود وأن مسار ملفه داخل audio/adhan فقط.
+   2) نحذفه من adhan-data.json أولًا: فلا يرى الزوار أبدًا مؤذنًا بلا صوت.
+   3) نحذف ملف الصوت، وأي فشل يُعرض بوضوح، ويظهر الملف تحت «ملفات غير مرتبطة» لإعادة حذفه. */
+async function removeMuezzin(slug){
+  if(busy) return;
+  setBusy(true);   // القفل فورًا وقبل أي عملية غير متزامنة
+  try{
+    var cur;
+    try{ cur = await readData(); }catch(e){ setStatus('خطأ: ' + (e.userMessage || e.message), 'err'); return; }
+    var m = cur.data.filter(function(x){ return x && x.slug === slug; })[0];
+    if(!m){ setStatus('هذا المؤذن غير موجود في القائمة (ربما حُذف بالفعل).', 'err'); return; }
+    if(!confirm('تأكيد حذف ' + m.name + ' وملف الأذان الخاص به؟')) return;
+    try{
+      setStatus('جارِ حذف المؤذن من القائمة…');
+      await updateData(function(d){ return d.filter(function(x){ return !(x && x.slug === slug); }); }, 'حذف مؤذن: ' + m.name);
+      var path = m.file, note = '';
+      if(typeof path !== 'string' || !FILE_RE.test(path)){
+        setStatus('تم حذف المؤذن من القائمة، لكن مسار ملفه غير معتاد (' + path + ') فلم يُحذف أي ملف صوتي حفاظًا على الأمان.', 'err');
+      }else{
+        try{
+          setStatus('جارِ حذف ملف الصوت…');
+          var f = (await listAudio()).filter(function(x){ return x.path === path; })[0];
+          if(!f){ note = '\n(ملف الصوت لم يكن موجودًا أصلًا في المستودع.)'; }
+          else{ await deleteFile(f.path, f.sha, 'حذف ملف أذان: ' + m.name); }
+          setStatus('تم حذف المؤذن وملفه الصوتي بنجاح.' + note, 'ok');
+        }catch(e2){
+          setStatus('تم حذف المؤذن من القائمة، لكن فشل حذف ملف الصوت:\n' + path + '\nالسبب: ' + (e2.userMessage || e2.message) + '\nالملف الآن ظاهر تحت «ملفات صوتية غير مرتبطة» — اضغط عليه «حذف الملف» لإعادة المحاولة.', 'err');
+        }
+      }
+    }catch(e){
+      setStatus('لم يتم الحذف: ' + (e.userMessage || e.message) + '\nلم يتغير شيء في القائمة.', 'err');
+    }
+  }finally{
+    setBusy(false); refreshAll();
+  }
+}
+async function removeOrphan(path){
+  if(busy) return;
+  if(!FILE_RE.test(path)){ setStatus('مسار غير مسموح بحذفه.', 'err'); return; }
+  setBusy(true);
+  try{
+    if(!confirm('حذف الملف غير المرتبط بأي مؤذن؟\n' + path)) return;
+    setStatus('جارِ التحقق قبل الحذف…');
+    var cur = await readData();
+    if(cur.data.some(function(m){ return m && m.file === path; })) throw UserError('هذا الملف مرتبط بمؤذن في القائمة الآن، لن يُحذف.');
+    var f = (await listAudio()).filter(function(x){ return x.path === path; })[0];
+    if(!f) throw UserError('الملف غير موجود (ربما حُذف بالفعل).');
+    await deleteFile(f.path, f.sha, 'حذف ملف صوت غير مرتبط');
+    setStatus('تم حذف الملف غير المرتبط.', 'ok');
+  }catch(e){ setStatus('خطأ: ' + (e.userMessage || e.message), 'err'); }
+  finally{ setBusy(false); refreshAll(); }
+}
+
+/* ---------- الإضافة ---------- */
+async function looksLikeMp3(file){
+  var b = new Uint8Array(await file.slice(0, 3).arrayBuffer());
+  return (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0);
+}
+$('submitBtn').addEventListener('click', async function(){
+  if(busy) return;
+  setBusy(true);   // القفل فورًا وقبل أي تحقق غير متزامن (قراءة الملف مثلًا)
+  var changed = false;
+  try{ changed = await doAdd(); }
+  catch(e){ setStatus('خطأ: ' + (e.userMessage || e.message), 'err'); changed = true; }
+  finally{ setBusy(false); if(changed) refreshAll(); }
+});
+// تعيد true إذا حدثت محاولة كتابة فعلية (فيُحدَّث العرض)، وfalse لو توقفت عند التحقق من المدخلات
+async function doAdd(){
+  var name = $('name').value.replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim();
+  var bio = $('bio').value.replace(/\r\n/g, '\n').trim();
+  var fileInput = $('file');
+  if(!tokenEl.value.trim()){ setStatus('محتاج تحط مفتاح GitHub الأول.', 'err'); return false; }
+  if(name.length < 2 || name.length > 80){ setStatus('اسم المؤذن لازم يكون بين 2 و 80 حرفًا.', 'err'); return false; }
+  if(bio.length > 600){ setStatus('النبذة طويلة (الحد الأقصى 600 حرف).', 'err'); return false; }
+  if(!fileInput.files.length){ setStatus('اختر ملف MP3.', 'err'); return false; }
+  var file = fileInput.files[0];
+  if(!/\.mp3$/i.test(file.name)){ setStatus('الملف لازم يكون بصيغة MP3.', 'err'); return false; }
+  if(file.size <= 0){ setStatus('الملف فارغ.', 'err'); return false; }
+  if(file.size > MAX_MB * 1048576){ setStatus('حجم الملف (' + (file.size / 1048576).toFixed(1) + ' MB) أكبر من الحد المسموح (' + MAX_MB + ' MB).', 'err'); return false; }
+  if(!(await looksLikeMp3(file))){ setStatus('الملف لا يبدو ملف MP3 صالحًا.', 'err'); return false; }
+
+  var slug = 'adhan-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), path = AUDIO_DIR + '/' + slug + '.mp3', uploadedSha = null;
+  var cur = await readData();
+  if(cur.data.some(function(m){ return m && typeof m.name === 'string' && m.name === name; }) && !confirm('يوجد مؤذن بنفس الاسم بالفعل. هل تريد الإضافة رغم ذلك؟')){ setStatus('تم الإلغاء.', ''); return false; }
+  setStatus('جارِ رفع ملف الصوت… (' + (file.size / 1048576).toFixed(1) + ' MB)');
+  var up = await putFile(path, await fileToBase64(file), 'إضافة أذان: ' + name);
+  uploadedSha = up && up.content && up.content.sha;
+  setStatus('جارِ تحديث القائمة…');
+  try{
+    await updateData(function(d){ d.push({ slug: slug, name: name, bio: bio, file: path }); return d; }, 'إضافة مؤذن للقائمة: ' + name);
+  }catch(e2){
+    var rb = 'ولم يتم التراجع عن رفع الملف تلقائيًا؛ سيظهر تحت «ملفات صوتية غير مرتبطة» لتحذفه.';
+    if(uploadedSha){ try{ await deleteFile(path, uploadedSha, 'تراجع عن رفع أذان لم يكتمل'); rb = 'وتم التراجع عن رفع الملف الصوتي تلقائيًا، فلا توجد بيانات معلّقة.'; }catch(e3){} }
+    throw UserError((e2.userMessage || e2.message) + '\nتعذّر تحديث قائمة المؤذنين ' + rb);
+  }
+  setStatus('تم بنجاح! هيظهر على الموقع خلال حوالي 10 دقايق.\nرابط الصفحة: adhan.html?slug=' + slug, 'ok');
+  $('name').value = ''; $('bio').value = ''; fileInput.value = '';
+  return true;
+}
+
+refreshAll();
+})();
 </script>
 </body>
 </html>

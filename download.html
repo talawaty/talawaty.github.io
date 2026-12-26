@@ -2,125 +2,290 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="robots" content="noindex">
 <title>جارٍ التحميل…</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=3b1fc6a3">
 <style>
-  :root{
-    --bg: #0f2b28; --bg-2: #123833; --panel: #16403a;
-    --gold: #c9a24b; --gold-soft: #e4c979; --cream: #f6f1e4;
-    --muted: #a9c2bc; --line: rgba(246,241,228,0.12);
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background: radial-gradient(1200px 600px at 50% -10%, var(--bg-2), var(--bg) 60%);
-    color: var(--cream);
-    font-family: 'Tajawal', sans-serif;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding: 24px;
-  }
-  .card{
-    max-width: 440px;
-    width:100%;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 32px 28px;
-    text-align:center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-  }
-  .kicker{
-    font-family:'Reem Kufi', sans-serif;
-    color: var(--gold-soft);
-    font-size: 14px;
-    margin: 0 0 6px;
-  }
-  h1{
-    font-family:'Reem Kufi', sans-serif;
-    font-size: 22px;
-    margin: 0 0 4px;
-  }
-  .reciter{
-    color: var(--muted);
-    font-size: 14px;
-    margin: 0 0 24px;
-  }
-  .spinner{
-    width:40px; height:40px; margin:0 auto 20px;
-    border: 4px solid var(--line);
-    border-top-color: var(--gold-soft);
-    border-radius:50%;
-    animation: spin 0.9s linear infinite;
-  }
-  @keyframes spin{ to{ transform: rotate(360deg); } }
-  .manual-link{
-    display:inline-block;
-    margin-top: 18px;
-    background: linear-gradient(180deg, var(--gold-soft), var(--gold));
-    color: #1a1207;
-    text-decoration:none;
-    font-weight:700;
-    font-size: 15px;
-    padding: 12px 24px;
-    border-radius: 12px;
-  }
-  .back-link{
-    display:block;
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: 13px;
-    text-decoration:none;
-  }
+body{display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;}
+.card{max-width:480px;width:100%;margin-top:4vh;background:var(--panel);background-image:linear-gradient(180deg,var(--panel-2),var(--panel) 46%);border:1px solid var(--line);border-top-color:var(--gold-line);border-radius:18px;padding:28px 22px;text-align:center;box-shadow:var(--shadow);}
+.card h1{font-size:22px;margin:0 0 4px;}
+.reciter{color:var(--muted);font-size:14px;margin:0 0 20px;min-height:1em;}
+.spinner{width:40px;height:40px;margin:0 auto 18px;border:4px solid var(--line);border-top-color:var(--gold-text);border-radius:50%;animation:spin .9s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.status-text{color:var(--muted);font-size:14px;line-height:1.9;margin:0;}
+.status-text.err{color:var(--danger);}
+.manual-link{margin-top:18px;}
+.cover-box{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:16px;}
+.cover-box img{width:160px;height:160px;border-radius:12px;border:1px solid var(--gold-line);background:var(--bg);box-shadow:var(--shadow);}
+.cover-opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.cover-opts .tab-btn{min-height:34px;padding:5px 12px;}
+.info{margin:0 0 14px;text-align:right;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;}
+.info div:last-child{border-bottom:0;}
+.info dt{color:var(--muted);flex-shrink:0;} .info dd{margin:0;font-weight:700;text-align:left;word-break:break-word;}
+.chk{display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:right;font-size:14px;color:var(--cream);margin:0 0 12px;cursor:pointer;}
+.chk input{width:20px;height:20px;accent-color:var(--gold);flex-shrink:0;}
+.notes{list-style:none;margin:0 0 12px;padding:0;text-align:right;font-size:13px;line-height:1.8;}
+.notes:empty{display:none;}
+.notes li{padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;background:var(--bg);}
+.notes li.warn{border-color:var(--gold-text);color:var(--cream);}
+.progress{margin:0 0 12px;}
+.bar{height:12px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:hidden;}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .2s ease;}
+.bar span.indet{width:35%;animation:slide 1.2s ease-in-out infinite alternate;}
+@keyframes slide{from{margin-inline-start:0;}to{margin-inline-start:65%;}}
+#progressText{margin:8px 0 0;font-size:13px;color:var(--muted);}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+.result{margin:12px 0 0;font-size:14px;line-height:1.9;color:var(--muted);min-height:1.2em;}
+.result.ok{color:var(--ok);} .result.err{color:var(--danger);}
 </style>
 </head>
 <body>
-  <div class="card">
-    <p class="kicker">جارٍ التحميل</p>
-    <h1 id="surahTitle">السورة</h1>
-    <p class="reciter" id="reciterName"></p>
-    <div class="spinner" id="spinner"></div>
-    <p class="muted" style="color:var(--muted); font-size:14px;" id="statusText">هيبدأ التحميل تلقائيًا الآن…</p>
-    <a class="manual-link" id="manualLink" href="#" style="display:none;">دوس هنا لو التحميل لم يبدأ</a>
-    <a class="back-link" href="index.html">رجوع للبحث</a>
-  </div>
-
+<main class="card" id="main">
+  <p class="kicker" id="kicker">جارٍ التحميل</p>
+  <h1 id="surahTitle">الملف</h1>
+  <p class="reciter" id="reciterName"></p>
+  <div class="spinner" id="spinner" aria-hidden="true"></div>
+  <p class="status-text" id="statusText" role="status" aria-live="polite">هيبدأ التحميل تلقائيًا الآن…</p>
+  <section id="dlBody" hidden>
+    <div class="cover-box">
+      <img id="coverImg" alt="معاينة غلاف الملف الصوتي" width="160" height="160">
+      <div class="cover-opts" role="group" aria-label="شكل الغلاف">
+        <button type="button" class="tab-btn" data-style="surah">غلاف السورة</button>
+        <button type="button" class="tab-btn" data-style="reciter">غلاف القارئ</button>
+      </div>
+    </div>
+    <dl class="info">
+      <div><dt>القارئ</dt><dd id="iReciter"></dd></div>
+      <div><dt>السورة</dt><dd id="iSurah"></dd></div>
+      <div><dt>الصيغة</dt><dd>MP3</dd></div>
+      <div><dt>الحجم</dt><dd id="iSize" dir="ltr">—</dd></div>
+      <div><dt>الغلاف</dt><dd id="iCover" dir="ltr">—</dd></div>
+      <div><dt>اسم الملف</dt><dd id="iFile" dir="auto"></dd></div>
+    </dl>
+    <label class="chk"><input type="checkbox" id="optTag" checked> أضف الغلاف والبيانات الوصفية (الاسم، القارئ، الألبوم…) داخل الملف</label>
+    <ul class="notes" id="notes" role="status"></ul>
+    <div class="progress" id="progress" hidden>
+      <div class="bar" id="bar" role="progressbar" aria-label="تقدّم التحميل" aria-valuemin="0" aria-valuemax="100"><span id="barFill"></span></div>
+      <p id="progressText" aria-live="polite"></p>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn btn-gold btn-block" id="startBtn">ابدأ التحميل</button>
+      <button type="button" class="btn btn-ghost btn-block" id="cancelBtn" hidden>إلغاء التحميل</button>
+      <button type="button" class="btn btn-ghost btn-block" id="saveAgain" hidden>حفظ الملف مرة أخرى</button>
+      <button type="button" class="btn btn-line btn-block" id="directBtn">تحميل مباشر (بدون غلاف)</button>
+      <button type="button" class="btn btn-ghost btn-block" id="copyBtn">نسخ رابط التلاوة</button>
+    </div>
+    <p class="result" id="result" role="status" aria-live="polite"></p>
+  </section>
+  <a class="btn btn-gold manual-link" id="manualLink" href="#" hidden>دوس هنا لو التحميل لم يبدأ</a>
+  <a class="back-link" href="index.html">رجوع للبحث</a>
+  <noscript><p class="status-text err">يحتاج التحميل إلى تفعيل JavaScript في المتصفح.</p></noscript>
+</main>
+<script src="common.js?v=b1bba67a"></script>
+<script src="download-core.js?v=a155cf6d"></script>
 <script>
-const params = new URLSearchParams(window.location.search);
-const goParam = params.get('go');
-const isPdf = !!goParam && /^tafsir\.html\?/.test(goParam);
-const fileUrl = isPdf ? goParam : params.get('url');
-const name = params.get('name') || 'الملف';
-const reciter = params.get('reciter') || '';
+(function(){
+'use strict';
+var T = Talawaty, D = T.dl, $ = T.$;
+var params = new URLSearchParams(location.search);
+var goParam = params.get('go'), urlParam = params.get('url');
+var nameParam = D.cleanText((params.get('name') || 'الملف').slice(0, 120));
+var reciterParam = D.cleanText((params.get('reciter') || '').slice(0, 120));
+var moshafParam = D.cleanText((params.get('moshaf') || '').slice(0, 120));
+var manualLink = $('manualLink'), statusText = $('statusText'), spinner = $('spinner');
+$('surahTitle').textContent = nameParam; $('reciterName').textContent = reciterParam;
+document.title = nameParam + ' — تحميل';
 
-document.getElementById('surahTitle').textContent = name;
-document.getElementById('reciterName').textContent = reciter;
-document.title = name + " — تحميل";
-
-const manualLink = document.getElementById('manualLink');
-const statusText = document.getElementById('statusText');
-const spinner = document.getElementById('spinner');
-
-if(!fileUrl){
-  spinner.style.display = 'none';
-  statusText.textContent = 'الرابط غير متاح.';
-}else{
-  manualLink.href = fileUrl;
-  setTimeout(() => {
-    window.location.href = fileUrl;
-    setTimeout(() => {
+function reject(title, msg){
+  spinner.hidden = true; $('kicker').textContent = title;
+  statusText.textContent = msg; statusText.classList.add('err');
+  document.title = 'تعذّر التحميل — تلاوتي';
+}
+// التحميل المباشر (الطريقة الأصلية كما كانت): انتظار قصير ثم تحويل المتصفح إلى الملف + زر يدوي احتياطي
+function legacyStart(target){
+  manualLink.href = target;
+  setTimeout(function(){
+    window.location.href = target;
+    setTimeout(function(){
+      statusText.hidden = false;
       statusText.textContent = 'لو التحميل لم يبدأ تلقائيًا، دوس على الزرار تحت.';
-      manualLink.style.display = 'inline-block';
+      manualLink.hidden = false;
     }, 1500);
   }, 400);
 }
+var REFUSED = 'لم نبدأ التحميل لأن الرابط ليس من مصادر الملفات الموثوقة في تلاوتي (mp3quran.net عبر HTTPS وملفات الأذان على الموقع). إن وصلك هذا الرابط من الموقع نفسه فأبلغنا من صفحة «تواصل معنا».';
+
+/* =================== الواجهة التفاعلية لتحميل التلاوات =================== */
+function interactive(u){
+  var busy = false, ctl = null, coverBytes = null, coverUrl = null, savedUrl = null, savedName = '';
+  var state = { cors: undefined, size: null };
+  var n = parseInt(params.get('n'), 10);
+  if(!(n >= 1 && n <= 114)){
+    var mm = /(\d{3})\.mp3$/.exec(new URL(u).pathname); n = mm ? parseInt(mm[1], 10) : null;
+    if(!(n >= 1 && n <= 114)) n = null;
+  }
+  var style = T.store.get(T.KEYS.coverStyle, 'surah');
+  if(D.COVER_STYLES.indexOf(style) === -1) style = 'surah';
+  var d = D.describe({ number: n, title: nameParam, reciter: reciterParam, moshaf: moshafParam, style: style });
+
+  spinner.hidden = true; statusText.hidden = true; $('dlBody').hidden = false;
+  $('kicker').textContent = 'تحميل التلاوة';
+  $('surahTitle').textContent = d.surah; $('reciterName').textContent = d.reciter + (d.moshaf ? ' — ' + d.moshaf : '');
+  $('iReciter').textContent = d.reciter; $('iSurah').textContent = d.surah + (d.number ? ' (رقم ' + d.number + ')' : '');
+  $('iFile').textContent = d.fileName.replace(/\.mp3$/, '');   // الامتداد (.mp3) مذكور في صف «الصيغة»، وإخفاؤه هنا يتجنب انقلاب النقطة داخل النص العربي
+  manualLink.href = u;
+
+  function note(msg, kind){ var li = document.createElement('li'); li.textContent = msg; if(kind) li.className = kind; $('notes').appendChild(li); return li; }
+  function setResult(msg, kind){ var r = $('result'); r.textContent = msg; r.className = 'result' + (kind ? ' ' + kind : ''); }
+  function setBusy(b){
+    busy = b;
+    ['startBtn', 'directBtn', 'optTag'].forEach(function(id){ $(id).disabled = b || (id === 'optTag' && state.cors === false); });
+    Array.prototype.forEach.call(document.querySelectorAll('.cover-opts button'), function(x){ x.disabled = b; });
+    $('cancelBtn').hidden = !b; $('progress').hidden = !b && $('progress').dataset.done !== '1';
+  }
+  window.addEventListener('beforeunload', function(e){ if(busy){ e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---- الغلاف ---- */
+  var coverNote = null;
+  function renderCover(){
+    D.makeCover({ number: d.number, surah: d.surah, reciter: d.reciter, style: d.style }).then(function(bytes){
+      coverBytes = bytes;
+      if(coverUrl) URL.revokeObjectURL(coverUrl);
+      coverUrl = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' }));
+      $('coverImg').src = coverUrl; $('iCover').textContent = 'JPEG 600×600 — ' + D.formatBytes(bytes.length);
+      if(coverNote){ coverNote.remove(); coverNote = null; }
+    }).catch(function(){
+      coverBytes = null; $('iCover').textContent = 'غير متاح';
+      if(!coverNote) coverNote = note('تعذّر إنشاء صورة الغلاف على هذا المتصفح، لذلك سيُحمَّل الملف بالبيانات النصية فقط (الاسم والقارئ) بدون صورة.', 'warn');
+    });
+  }
+  function setStyle(s){
+    d = D.describe({ number: n, title: nameParam, reciter: reciterParam, moshaf: moshafParam, style: s });
+    T.store.set(T.KEYS.coverStyle, s);
+    Array.prototype.forEach.call(document.querySelectorAll('.cover-opts button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.style === s)); });
+    renderCover();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.cover-opts button'), function(b){
+    b.setAttribute('aria-pressed', String(b.dataset.style === style));
+    b.addEventListener('click', function(){ if(!busy) setStyle(b.dataset.style); });
+  });
+  renderCover();
+
+  /* ---- فحص قدرة المصدر والحجم ---- */
+  $('iSize').textContent = 'جارٍ الفحص…';
+  D.probe(u).then(function(p){
+    state.cors = p.cors; state.size = p.size;
+    $('iSize').textContent = p.size ? D.formatBytes(p.size) : 'يظهر أثناء التنزيل';
+    if(p.cors === false){
+      $('optTag').checked = false; $('optTag').disabled = true;
+      $('startBtn').textContent = 'تحميل مباشر';
+      note('هذا المصدر لا يسمح للمتصفح بقراءة الملف (قيود CORS)، لذلك لا يمكن إضافة الغلاف والبيانات الوصفية داخل الملف. سيُحمَّل الملف كما هو بدون غلاف.', 'warn');
+    }else if(p.cors === null){
+      $('iSize').textContent = 'غير معروف';
+      note('تعذّر الاتصال بمصدر الملف الآن. تحقق من الإنترنت ثم جرّب التحميل.', 'warn');
+    }
+  });
+
+  /* ---- التنفيذ ---- */
+  function progress(received, total){
+    var bar = $('bar'), fill = $('barFill'), txt = $('progressText');
+    $('progress').hidden = false;
+    if(total){
+      var pct = Math.min(100, Math.floor(received / total * 100));
+      bar.setAttribute('aria-valuenow', String(pct)); fill.style.width = pct + '%'; fill.classList.remove('indet');
+      txt.textContent = 'تم تنزيل ' + D.formatBytes(received) + ' من ' + D.formatBytes(total) + ' (' + pct + '%)';
+    }else{
+      bar.removeAttribute('aria-valuenow'); fill.style.width = ''; fill.classList.add('indet');
+      txt.textContent = 'تم تنزيل ' + D.formatBytes(received) + ' (الحجم الكلي غير معروف)';
+    }
+  }
+  function direct(){
+    if(busy) return;
+    setBusy(true);
+    setResult('بدأ التحميل المباشر: سيتولّى المتصفح حفظ الملف كما هو (بدون غلاف). تحقق من التنزيلات لديك.', '');
+    setTimeout(function(){ window.location.href = u; setBusy(false); $('startBtn').textContent = 'تحميل مرة أخرى'; }, 300);
+  }
+  async function run(){
+    if(busy) return;
+    $('result').textContent = ''; $('result').className = 'result';
+    var tag = D.buildTag(d.meta, coverBytes), limit = D.memoryLimit(), writer = null, saveDone = null, autoDirect = false;
+    ctl = new AbortController(); setBusy(true); $('progress').dataset.done = ''; progress(0, state.size);
+    try{
+      if(state.size && state.size > limit){
+        if(D.hasStreams() && typeof window.showSaveFilePicker === 'function'){   // الكتابة المباشرة للقرص تحتاج Fetch Streams
+          var h;
+          try{ h = await window.showSaveFilePicker({ suggestedName: d.fileName, types: [{ description: 'MP3', accept: { 'audio/mpeg': ['.mp3'] } }] }); }
+          catch(e){ if(e && e.name === 'AbortError'){ setResult('تم إلغاء اختيار مكان الحفظ.', ''); setBusy(false); return; } throw D.DlError('unsupported'); }
+          writer = await h.createWritable();
+        }else throw D.DlError('too-large', { size: state.size, streams: D.hasStreams() });
+      }
+      var res = await D.fetchAndTag({ url: u, tag: tag, signal: ctl.signal, writer: writer, limit: limit, onProgress: function(r, t){ progress(r, t || state.size); } });
+      $('progress').dataset.done = '1';
+      if(writer){
+        await writer.close();
+        setResult('تم حفظ الملف على جهازك: ' + d.fileName + ' (' + D.formatBytes(res.size) + ').', 'ok');
+      }else{
+        if(savedUrl) URL.revokeObjectURL(savedUrl);
+        savedName = d.fileName; savedUrl = D.saveBlob(res.blob, savedName);
+        $('saveAgain').hidden = false;
+        setResult('اكتمل تجهيز الملف (' + D.formatBytes(res.size) + ') وسلّمناه للمتصفح ليحفظه باسم «' + savedName + '». تحقق من مجلد التنزيلات، وإن لم يظهر اضغط «حفظ الملف مرة أخرى».', 'ok');
+      }
+      progress(res.size, res.size);
+      if(!coverBytes) note('تنبيه: حُفظ الملف بدون صورة غلاف.', 'warn');
+      $('startBtn').textContent = 'تحميل مرة أخرى';
+    }catch(e){
+      if(writer){ try{ await writer.abort(); }catch(x){} }
+      $('progress').hidden = true;
+      var msg = D.errorMessage(e, { cors: state.cors });
+      var code = e && e.code;
+      if(code === 'no-streams' || (code === 'too-large' && e.streams === false)){      // متصفح بلا Fetch Streams وملف مجهول/كبير الحجم: لا معالجة، نتحول للتحميل المباشر الآمن
+        autoDirect = true; note(msg, 'warn'); setResult(msg, '');
+      }else{
+        setResult(msg, code === 'aborted' ? '' : 'err');
+        $('startBtn').textContent = 'إعادة المحاولة';
+      }
+      if(code === 'network' || code === 'http' || code === 'incomplete'){ if(state.cors === undefined) D.probe(u).then(function(p){ state.cors = p.cors; }); }
+    }finally{
+      ctl = null; setBusy(false);
+    }
+    if(autoDirect) direct();
+  }
+  $('startBtn').addEventListener('click', function(){
+    if(busy) return;
+    if(!$('optTag').checked || state.cors === false) direct(); else run();
+  });
+  $('directBtn').addEventListener('click', direct);
+  $('cancelBtn').addEventListener('click', function(){ if(ctl) ctl.abort(); });
+  $('saveAgain').addEventListener('click', function(){
+    if(!savedUrl) return;
+    var a = document.createElement('a'); a.href = savedUrl; a.download = savedName; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('copyBtn').addEventListener('click', function(){ T.copy(u).then(function(){ T.toast('تم نسخ رابط التلاوة'); }, function(){ T.toast('تعذّر نسخ الرابط'); }); });
+  window.addEventListener('pagehide', function(){ if(savedUrl) URL.revokeObjectURL(savedUrl); if(coverUrl) URL.revokeObjectURL(coverUrl); });
+}
+
+if(goParam !== null && goParam !== ''){
+  var g = T.parseTafsirGo(goParam);
+  if(g) legacyStart(g); else reject('رابط مرفوض', REFUSED);
+}else if(urlParam){
+  T.validateAudioUrl(urlParam).then(function(u){
+    if(!u) return reject('رابط مرفوض', REFUSED);
+    var local; try{ local = new URL(u).origin === location.origin; }catch(e){ local = false; }
+    if(local) legacyStart(u);      // ملفات الأذان على الموقع نفسه: تبقى بالطريقة الأصلية (بدون معالجة)
+    else interactive(u);
+  });
+}else{
+  reject('الرابط غير متاح', 'الرابط غير متاح.');
+}
+})();
 </script>
 </body>
 </html>

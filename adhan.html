@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>الأذان — تلاوتي</title>
 <meta name="description" content="استمع إلى الأذان بصوت مؤذنين مختارين مع إمكانية التحميل والمشاركة.">
 <meta property="og:site_name" content="تلاوتي">
@@ -17,102 +18,89 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=3b1fc6a3">
 <style>
-:root{
-  --bg: #0f2b28; --bg-2: #123833; --panel: #16403a;
-  --gold: #c9a24b; --gold-soft: #e4c979; --cream: #f6f1e4;
-  --muted: #a9c2bc; --line: rgba(246,241,228,0.12);
-}
-:root[data-theme="light"]{
-  --bg:#f6f1e4; --bg-2:#fbf8ef; --panel:#ffffff; --gold:#a8822c; --gold-soft:#c9a24b;
-  --cream:#1c2b28; --muted:#5d716c; --line:rgba(28,43,40,0.14);
-}
-
-  
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{background:radial-gradient(1200px 600px at 50% -10%,var(--bg-2),var(--bg) 60%);color:var(--cream);font-family:'Tajawal',sans-serif;min-height:100vh;}
-  .wrap{max-width:640px;margin:0 auto;padding:36px 20px 80px;}
-  .kicker{font-family:'Reem Kufi',sans-serif;color:var(--gold-soft);text-align:center;margin:0 0 8px;}
-  h1{font-family:'Reem Kufi',sans-serif;font-size:clamp(28px,6vw,40px);text-align:center;margin:0 0 20px;}
-  .status{text-align:center;color:var(--muted);padding:30px 0;}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px;}
-  .bio{color:var(--muted);line-height:1.9;font-size:15px;margin:0 0 18px;}
-  audio{width:100%;height:40px;margin-bottom:16px;}
-  .btns{display:flex;gap:10px;}
-  .btn{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:13px;border-radius:12px;font-size:15px;font-family:'Tajawal',sans-serif;border:none;cursor:pointer;}
-  .btn.gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1207;}
-  .back{display:block;text-align:center;margin-top:20px;color:var(--gold-soft);text-decoration:none;font-size:14px;}
-  .topnav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:28px;}
-  .topnav a{
-    background: var(--panel);
-    border: 1px solid var(--line);
-    color: var(--muted);
-    text-decoration:none;
-    font-size: 14px;
-    font-weight:700;
-    padding: 10px 18px;
-    border-radius: 999px;
-    transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
-  }
-  .topnav a:active{ transform: scale(0.94); }
-  .topnav a.active{
-    background: linear-gradient(180deg, var(--gold-soft), var(--gold));
-    color: #1a1207;
-    border-color: transparent;
-  }
-  .theme-btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;font-family:'Tajawal',sans-serif;cursor:pointer;transition:transform .12s ease;}
-  .theme-btn:active{transform:scale(.94);}
+.bio{color:var(--muted);line-height:1.95;font-size:15px;margin:0 0 18px;white-space:pre-line;}
+.panel audio{margin-bottom:12px;}
+.btn.disabled{pointer-events:none;}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="topnav">
-    <a href="index.html">الرئيسية</a>
-    <a href="about.html">من نحن</a>
-    <a href="muezzins.html" class="active">المؤذنين</a>
-    <a href="duas.html">أدعية</a>
-    <a href="contact.html">تواصل معنا</a>
-    <button aria-label="تبديل الوضع الليلي والنهاري" class="theme-btn" id="themeBtn">🌙</button>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="wrap" style="--w:640px">
+<header class="site-header">
+  <nav class="topnav" aria-label="التنقل الرئيسي">
+    <a href="index.html">الرئيسية</a><a href="reciter.html">القراء</a><a href="muezzins.html" aria-current="true">المؤذنون</a><a href="duas.html">الأدعية</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
   </nav>
-
-  <h1 id="title">الأذان</h1>
-  <div id="status" class="status">جارِ التحميل…</div>
-
-  <div class="panel" id="panel" style="display:none;">
-    <p class="bio" id="bio"></p>
-    <audio aria-label="مشغّل التلاوة" id="audio" controls preload="none"></audio>
-    <div class="btns">
-      <a class="btn gold" id="dlBtn" href="#">تحميل</a>
-    </div>
+</header>
+<main id="main">
+<div class="hero"><p class="kicker">الأذان</p><h1 id="title">الأذان</h1></div>
+<div id="status" class="status" role="status" aria-live="polite">جارِ التحميل…</div>
+<section class="panel" id="panel" hidden>
+  <p class="bio" id="bio"></p>
+  <audio aria-label="مشغّل الأذان" id="audio" controls preload="none"></audio>
+  <p class="row-msg" id="audioMsg" role="status" hidden></p>
+  <div class="btn-row">
+    <a class="btn btn-gold" id="dlBtn" href="#">تحميل</a>
+    <button type="button" class="btn btn-wa" id="shareBtn">مشاركة</button>
   </div>
-
-  <a class="back" href="muezzins.html">← رجوع لقائمة المؤذنين</a>
+</section>
+<a class="back-link" href="muezzins.html">← رجوع لقائمة المؤذنين</a>
+</main>
+<footer class="site-footer">
+  <a href="privacy.html">سياسة الخصوصية</a><span class="sep">·</span><a href="https://whatsapp.com/channel/0029Vb6Z3DKGZNCxQMUfPa0z" target="_blank" rel="noopener">📢 قناة واتساب</a>
+</footer>
 </div>
-
+<script src="common.js?v=b1bba67a"></script>
 <script>
-const slug = new URLSearchParams(location.search).get('slug');
-fetch('adhan-data.json?v=' + Math.floor(Date.now()/300000))
-  .then(r => r.json())
-  .then(data => {
-    const m = data.find(x => x.slug === slug);
-    const status = document.getElementById('status');
-    if (!m) { status.textContent = 'لم يتم العثور على هذا المؤذن.'; return; }
-    document.title = 'أذان ' + m.name + ' — تلاوتي';
-    document.getElementById('title').textContent = m.name;
-    document.getElementById('bio').textContent = m.bio || '';
-    document.getElementById('audio').src = m.file;
-    document.getElementById('dlBtn').href = 'download.html?url=' + encodeURIComponent(m.file) + '&name=' + encodeURIComponent('أذان ' + m.name) + '&reciter=' + encodeURIComponent(m.name);
-    status.style.display = 'none';
-    document.getElementById('panel').style.display = 'block';
-  })
-  .catch(() => { document.getElementById('status').textContent = 'تعذّر تحميل بيانات المؤذن.'; });
-
 (function(){
-  const root=document.documentElement, btn=document.getElementById('themeBtn');
-  try{const t=localStorage.getItem('theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
-  const sync=()=>{btn.textContent=root.getAttribute('data-theme')==='light'?'🌙':'☀️';}; sync();
-  btn.addEventListener('click',()=>{const nt=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',nt);try{localStorage.setItem('theme',nt);}catch(e){}sync();});
+'use strict';
+var T = Talawaty, $ = T.$;
+var slug = new URLSearchParams(location.search).get('slug');
+var statusEl = $('status'), panel = $('panel'), audio = $('audio'), audioMsg = $('audioMsg');
+var SLUG_RE = /^[A-Za-z0-9_-]{1,80}$/;
+
+function fail(title, msg, retry){ panel.hidden = true; T.setStatus(statusEl, msg, 'error', retry, title); }
+function load(){
+  if(!slug){ fail('لم يتم تحديد المؤذن', 'اختر مؤذنًا من قائمة المؤذنين.'); return; }
+  if(!SLUG_RE.test(slug)){ fail('رابط غير صالح', 'اختر مؤذنًا من قائمة المؤذنين.'); return; }
+  T.setStatus(statusEl, 'جارِ التحميل…');
+  T.fetchRetry('adhan-data.json?v=' + Math.floor(Date.now() / 300000), null, 2).then(function(r){ return r.json(); }).then(function(data){
+    if(!Array.isArray(data)) throw new Error('bad-json');
+    var m = data.filter(function(x){ return x && x.slug === slug; })[0];
+    if(!m){ fail('لم يتم العثور على هذا المؤذن', 'ربما حُذف أو الرابط قديم. اختر مؤذنًا من القائمة.'); return; }
+    var nm = String(m.name || '').trim() || 'الأذان';
+    document.title = 'أذان ' + nm + ' — تلاوتي';
+    $('title').textContent = nm;
+    $('bio').textContent = m.bio || '';
+    $('bio').hidden = !m.bio;
+    var file = typeof m.file === 'string' ? m.file : '';
+    if(T.ADHAN_PATH_RE.test(file)){
+      audio.src = file;
+      $('dlBtn').href = T.downloadLink(file, 'أذان ' + nm, nm);
+      $('dlBtn').classList.remove('disabled'); $('dlBtn').removeAttribute('aria-disabled');
+    }else{
+      audio.hidden = true; $('dlBtn').classList.add('disabled'); $('dlBtn').setAttribute('aria-disabled', 'true'); $('dlBtn').removeAttribute('href');
+      audioMsg.hidden = false; audioMsg.textContent = 'ملف الصوت غير متاح لهذا المؤذن حاليًا.';
+    }
+    $('shareBtn').onclick = function(){
+      var link = location.href.split('#')[0];
+      var text = 'أذان ' + nm + '\nاستمع وحمّل من تلاوتي:\n' + link;
+      if(navigator.share){ navigator.share({ title: 'أذان ' + nm + ' — تلاوتي', text: text }).catch(function(){}); }
+      else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    };
+    statusEl.style.display = 'none'; panel.hidden = false;
+  }).catch(function(){
+    fail('تعذّر تحميل بيانات المؤذن', navigator.onLine ? 'حدثت مشكلة أثناء قراءة البيانات. حاول مرة أخرى بعد قليل.' : 'لا يوجد اتصال بالإنترنت حاليًا.', load);
+  });
+}
+audio.addEventListener('error', function(){
+  if(!audio.getAttribute('src')) return;
+  audioMsg.hidden = false; audioMsg.textContent = 'ملف الصوت غير متاح حاليًا. تحقق من اتصالك أو حاول لاحقًا.';
+});
+audio.addEventListener('playing', function(){ audioMsg.hidden = true; });
+load();
 })();
 </script>
 </body>
